@@ -21,22 +21,22 @@ Needs [Node.js 18+](https://nodejs.org). Works with Claude Code, Cursor, Codex a
 
 **Windows (PowerShell)**
 ```powershell
-git clone https://github.com/Ahmad3752/bannus-frontend.git
-cd bannus-frontend
+git clone https://github.com/Ahmad3752/Ahmad-s-frontend.git
+cd Ahmad-s-frontend
 .\install.ps1 -Global
 ```
 If PowerShell blocks the script, run `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Global` once.
 
 **macOS / Linux**
 ```sh
-git clone https://github.com/Ahmad3752/bannus-frontend.git
-cd bannus-frontend
+git clone https://github.com/Ahmad3752/Ahmad-s-frontend.git
+cd Ahmad-s-frontend
 bash install.sh -g
 ```
 
 Leave out `-Global` / `-g` to install into the current project only. Add `-NoExtras` (Windows) or `WITH_EXTRAS=0` (macOS/Linux) to skip Taste Skill and 21st-ui.
 
-**Only this skill:** `npx skills add https://github.com/Ahmad3752/bannus-frontend --skill bannus-frontend`
+**Only this skill:** `npx skills add https://github.com/Ahmad3752/Ahmad-s-frontend --skill bannus-frontend`
 
 **Claude.ai:** download `skills/bannus-frontend` as a zip and upload it under Settings → Capabilities → Skills. Add the companion skills the same way if your plan allows it.
 

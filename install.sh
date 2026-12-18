@@ -20,7 +20,7 @@ add() { # repo skill
   fi
 }
 
-add Ahmad3752/bannus-frontend          bannus-frontend
+add Ahmad3752/Ahmad-s-frontend          bannus-frontend
 add anthropics/skills                  frontend-design
 add nextlevelbuilder/ui-ux-pro-max-skill ui-ux-pro-max
 add Leonxlnx/taste-skill               taste-copywriting

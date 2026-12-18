@@ -20,7 +20,7 @@ function Add-Skill($repo, $skill) {
   if ($LASTEXITCODE -ne 0) { Write-Warning "could not install $skill - skipping (you can retry later)" }
 }
 
-Add-Skill "Ahmad3752/bannus-frontend"            "bannus-frontend"
+Add-Skill "Ahmad3752/Ahmad-s-frontend"            "bannus-frontend"
 Add-Skill "anthropics/skills"                    "frontend-design"
 Add-Skill "nextlevelbuilder/ui-ux-pro-max-skill" "ui-ux-pro-max"
 Add-Skill "Leonxlnx/taste-skill"                 "taste-copywriting"
