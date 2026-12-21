@@ -6,14 +6,16 @@ Say **"use Bannu's frontend skill"** with your brief, and the agent will:
 
 | Step | Skill | What happens |
 |---|---|---|
-| 1 | [frontend-design](https://github.com/anthropics/skills) (Anthropic) | Proposes 2 distinct visual directions. **You pick one.** |
+| 1 | [frontend-design](https://github.com/anthropics/skills) (Anthropic) | Proposes 2 distinct visual directions, or builds 2-3 clickable prototypes if you ask for options. **You pick one.** |
 | 2 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Backs it with a real palette, font pairing and UX rules |
 | 3 | [taste-copywriting](https://github.com/Leonxlnx/taste-skill) | Writes plain, clear copy: headlines, buttons, errors |
 | 4 | [impeccable](https://github.com/pbakaus/impeccable) | Builds desktop + phone, then critiques, polishes and audits |
-| 5 | [apple-design](https://github.com/dickwu/apple-design-skill) | Reviews it against Apple's design principles |
-| 6 | [design-taste-frontend](https://github.com/Leonxlnx/taste-skill), [21st-ui](https://github.com/21st-dev/magic-mcp) | Extra layouts and ready components, only where they help |
-| 7 | — | Screenshots the result, fixes what's off. **You approve.** |
-| 8 | — | Optional: step-by-step prompts for an AI app builder |
+| 5 | — | Slop sweep: replaces template parts (big-number cards, traffic-light colours, stock fonts) with the design's own materials |
+| 6 | impeccable animate, [design-taste-frontend](https://github.com/Leonxlnx/taste-skill) | Motion pass: one signature sequence tied to the product's main action, plus feedback, scroll-in and smooth open/close |
+| 7 | [apple-design](https://github.com/dickwu/apple-design-skill) | Reviews it against Apple's design principles |
+| 8 | [21st-ui](https://github.com/21st-dev/magic-mcp) | Ready components, only where they help |
+| 9 | — | Screenshots desktop + phone, clicks through the main flow, fixes what's off. **You approve.** |
+| 10 | — | Optional: step-by-step prompts for an AI app builder, with the full design spec inside and a check list |
 
 ## Install (everything at once)
 
