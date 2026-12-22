@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { claims, filler, gaps, linkProblem, readNotes, unpinned, unproven } from './text.mjs';
-import { blank, collect, compare, freeze, prepare, pressNext, walk, watch } from './page.mjs';
+import { blank, collect, compare, freeze, opening, prepare, pressNext, walk, watch } from './page.mjs';
 
 const HELP = `Usage: node check.mjs <site folder | page.html | http://localhost:PORT> [--notes file] [--json]
 
@@ -114,6 +114,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /** Opens one page at one size and gathers everything the page functions report. */
 async function visit({ browser, openTab, url, width, height, reduced, shot, pressing }) {
+  const dress = tab => [tab.call('Page.enable'), tab.call('Emulation.setFocusEmulationEnabled', { enabled: true }),
+    tab.call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }),
+    tab.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] })];
   const tab = await openTab(browser);
   let left = 0;   // times the page tried to go somewhere else
   const stop = browser.on(({ method, params, sessionId }) => {
@@ -127,9 +130,7 @@ async function visit({ browser, openTab, url, width, height, reduced, shot, pres
     }
   });
   try {
-    await Promise.all([tab.call('Page.enable'), tab.call('Emulation.setFocusEmulationEnabled', { enabled: true }),
-      tab.call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }),
-      tab.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] }),
+    await Promise.all([...dress(tab),
       tab.call('Page.addScriptToEvaluateOnNewDocument', { source: '(' + watch + ')()' })]);
     const { errorText } = await tab.call('Page.navigate', { url });
     if (errorText) throw Error('The page did not open: ' + errorText);
@@ -137,9 +138,10 @@ async function visit({ browser, openTab, url, width, height, reduced, shot, pres
     while (Date.now() < end && !(await tab.evaluate(() => document.readyState === 'complete' && location.href !== 'about:blank').catch(() => false))) await sleep(60);
     await tab.evaluate(() => Promise.race([document.fonts.ready.then(() => 0), new Promise(r => setTimeout(r, 1500))]));
     await sleep(reduced ? 300 : 1500);
+    const late = await tab.evaluate(opening);
     const page = await tab.evaluate(collect);
     const walked = await tab.evaluate(walk);
-    const whole = kind => tab.call('Page.captureScreenshot', { ...kind, captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(walked.height, 14000), scale: 1 } }).then(r => r.data);
+    const whole = (kind, from = tab) => from.call('Page.captureScreenshot', { ...kind, captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(walked.height, 14000), scale: 1 } }).then(r => r.data);
     // Pictures are taken with less motion, so everything is in its final place.
     if (shot) fs.writeFileSync(shot, Buffer.from(await whole({ format: 'jpeg', quality: 72 }), 'base64'));
     // From here on every request is stopped, so pressing "Send" sends nothing.
@@ -155,16 +157,26 @@ async function visit({ browser, openTab, url, width, height, reduced, shot, pres
       }
     } catch { pressed = false; }
     if (shot) {   // last, because it changes the page
-      if (pressing) { await tab.call('Fetch.disable'); await tab.call('Page.navigate', { url }); await sleep(1200); }
-      const lines = await tab.evaluate(freeze);
-      const before = await whole({ format: 'png' });
-      await tab.evaluate(blank);
-      const after = await whole({ format: 'png' });
-      const desk = await openTab(browser);
-      try { unseen = await desk.evaluate(compare, { before, after, lines }); } finally { await desk.close().catch(() => {}); }
+      // Never lift the block on a page where buttons were pressed: a form may still be on its way out.
+      const clean = pressing ? await openTab(browser) : tab;
+      let desk;
+      try {
+        if (pressing) { await Promise.all(dress(clean)); await clean.call('Page.navigate', { url }); await sleep(1500); }
+        await clean.call('Page.bringToFront');   // a tab in the background takes pictures very slowly
+        const lines = await clean.evaluate(freeze);
+        const before = await whole({ format: 'png' }, clean);
+        await clean.evaluate(blank);
+        const after = await whole({ format: 'png' }, clean);
+        desk = await openTab(browser);
+        unseen = await desk.evaluate(compare, { before, after, lines });
+      } finally { await desk?.close().catch(() => {}); if (pressing) await clean.close().catch(() => {}); }
     }
-    return { page, walked, dead, pressed, canvas, unseen };
-  } finally { stop(); await tab.close().catch(() => {}); }
+    return { page, late, walked, dead, pressed, canvas, unseen };
+  } finally {
+    // Leave the page while requests are still blocked, so nothing gets out as the tab closes.
+    if (pressing) { await tab.call('Page.navigate', { url: 'about:blank' }).catch(() => {}); await sleep(100); }
+    await tab.close().catch(() => {}); stop();
+  }
 }
 
 /** Links to other sites. Only a clear "not found" counts, since many sites refuse automatic visits. */
@@ -301,6 +313,7 @@ async function main() {
 
     for (const [view, size] of [[phone, 'phone'], [phoneStill, 'phone, less motion'], [desk, 'desktop, less motion'], [deskMoving, 'desktop']]) {
       for (const w of view.page.flash) add('fix', 'flash', w + ' appears, vanishes and comes back while loading. See references/motion.md.');
+      for (const s of view.late) add('fix', 'waits-for-scroll', s + ' is on the first screen but stays invisible until someone scrolls (' + size + '). Start it when the page opens, without a scroll trigger.');
       for (const s of view.walked.stuck) add('fix', 'stuck-hidden', s + ' never appears when scrolling (' + size + ').');
       for (const c of view.walked.pale) add('fix', 'contrast', '"' + c.text + '" is too pale: ' + c.ratio + ':1, needs ' + c.need + ':1.');
       if (view.walked.unscrolled) add('look', 'long-page', 'The page is very long. The end was not checked at ' + size + ' size.');

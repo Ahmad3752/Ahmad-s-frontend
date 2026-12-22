@@ -63,9 +63,12 @@ test('page and site checks', { concurrency: 1 }, async t => {
     t.test('tricky faults are caught and working parts are left alone', async () => {
       const { report } = await check(path.join(copy('tricky'), 'site'));
       const got = codes(on(report, 'faults.html'));
-      for (const c of ['flash', 'stuck-hidden', 'fake-form', 'card-field', 'unpinned', 'contrast', 'unproven', 'invisible-text']) assert.ok(got.has(c), 'missed ' + c);
+      for (const c of ['flash', 'stuck-hidden', 'fake-form', 'card-field', 'unpinned', 'contrast', 'unproven', 'invisible-text', 'waits-for-scroll']) assert.ok(got.has(c), 'missed ' + c);
       const claimsFound = on(report, 'faults.html').filter(f => f.code === 'unproven').map(f => f.what).join('\n');
       for (const c of ['4.9/5', '2,000+', 'since 1998', 'Rs 3,999', '11 pm']) assert.ok(claimsFound.includes(c), 'missed ' + c);
+      const late = report.fix.filter(f => f.code === 'waits-for-scroll').map(f => f.what).join();
+      assert.match(late, /Faded until you scroll/);
+      assert.match(late, /Masked until you scroll/);
       const unseen = report.fix.filter(f => f.code === 'invisible-text').map(f => f.what).join();
       assert.match(unseen, /Masked order slip/);
       assert.match(unseen, /White words on white/);
@@ -81,10 +84,13 @@ test('page and site checks', { concurrency: 1 }, async t => {
       });
       await new Promise(r => server.listen(0, '127.0.0.1', r));
       try {
-        const { report } = await check('http://127.0.0.1:' + server.address().port + '/');
-        assert.ok(got.some(g => g === 'GET /'));
-        assert.deepEqual(got.filter(g => /buy|beacon|POST/.test(g)), []);
-        assert.ok(!codes(report.fix).has('dead-button'));
+        // Twice, because a form that slips out does not do so every time.
+        for (let i = 0; i < 2; i++) {
+          const { report } = await check('http://127.0.0.1:' + server.address().port + '/');
+          assert.ok(got.some(g => g === 'GET /'));
+          assert.deepEqual(got.filter(g => /buy|beacon|POST/.test(g)), []);
+          assert.ok(!codes(report.fix).has('dead-button'));
+        }
       } finally { server.close(); server.closeAllConnections(); }
     }),
     t.test('without a browser it says so instead of passing', async () => {

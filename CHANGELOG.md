@@ -7,6 +7,8 @@ The plugin is now a harness for websites, not only a site builder.
 - **New:** four jobs: build, redesign, review and fix.
 - **New:** one shared notes file that every skill follows and a new chat can carry on from.
 - **New:** an automatic check in a real browser, which has to pass before a site is delivered.
+- **Fixed:** the check could let a form through while testing a local site. Requests now stay blocked until the page is gone.
+- **Fixed:** headings in the maximum animation kit show without scrolling, and the check now looks at the first screen before it scrolls.
 - **Fixed:** the questions are asked even when the person shares a document or says "just build it". They are now about that person's own material, each with a suggested answer.
 - **Fixed:** the cartoon no longer speaks by itself over words or buttons.
 - **Fixed:** at every animation level, the opening of a page no longer appears, vanishes and fades back in while loading.

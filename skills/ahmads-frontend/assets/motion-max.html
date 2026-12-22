@@ -75,7 +75,10 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.defaults({ lazy: false });   // stops a one-frame flash before each effect starts
   const all = (s, r = document) => [...r.querySelectorAll(s)];
-  const once = (el, start = "top 86%") => ({ trigger: el, start: `clamp(${start})`, once: true })   /* clamp: also works at the very bottom of the page */;
+  /* clamp: also works at the very bottom of the page. Things already on the first screen play at once,
+     because a trigger at the very top would wait until the visitor scrolls. */
+  const once = (el, start = "top 86%") => scrollY < 5 && el.getBoundingClientRect().top <= innerHeight * parseFloat(start.split(" ")[1]) / 100
+    ? undefined : { trigger: el, start: `clamp(${start})`, once: true };
 
   /* one entry per effect: data-move="name" */
   const FX = {

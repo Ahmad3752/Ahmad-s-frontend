@@ -84,6 +84,37 @@ export function collect() {
 }
 
 /** Scrolls like a visitor. Reports text that never appeared and text that is too pale to read. */
+export async function opening() {
+  // Before any scrolling: headings and text in the upper part of the first screen must show by themselves.
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const skip = '[hidden],[inert],dialog,[role=dialog],nav,[popover],details:not([open]),[role=tabpanel],[aria-live],[role=status],.mascot,template';
+  const seen = el => {
+    const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = nodes.nextNode());) {
+      if (!n.data.trim()) continue;
+      let o = 1, clipped = false;
+      const range = document.createRange(); range.selectNodeContents(n);
+      const r = range.getBoundingClientRect();
+      if (!r.height || getComputedStyle(n.parentElement).visibility !== 'visible') continue;
+      for (let p = n.parentElement; p; p = p.parentElement) {
+        const s = getComputedStyle(p), b = p.getBoundingClientRect();
+        o *= Number(s.opacity);
+        if (p !== document.body && p !== document.documentElement && s.overflowY !== 'visible' && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) < r.height * 0.35) clipped = true;   // a tilted word may show a corner
+      }
+      if (o > 0.05 && !clipped) return true;
+    }
+    return false;
+  };
+  const fixed = el => { for (let p = el; p; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') return true; return false; };
+  const wanted = [...document.querySelectorAll('h1,h2,h3,p')].filter(el => {
+    const r = el.getBoundingClientRect();
+    return el.textContent.trim().length > 2 && r.width > 24 && r.height > 8 && r.bottom > 0 && r.top < innerHeight * 0.6 && r.right > 0 && r.left < innerWidth && !el.closest(skip) && !fixed(el);
+  });
+  let late = wanted;
+  for (let i = 0; i < 50 && (late = late.filter(el => !seen(el))).length; i++) await sleep(100);
+  return late.slice(0, 5).map(el => el.tagName.toLowerCase() + ' "' + el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) + '"');
+}
+
 export async function walk() {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const label = el => el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60);

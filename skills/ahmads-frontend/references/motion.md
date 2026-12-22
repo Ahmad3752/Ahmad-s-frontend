@@ -100,7 +100,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 ```
 
 The page stays fully readable if GSAP fails to load, if it loads late, or if the visitor prefers less motion. 
-**Your own opening, tied to the business.** Keep the same two parts. In part 1, use CSS under `.wait-hero` to hold the first frame, such as a closed shutter. In part 2, replace the `.from("[data-hero]", …)` line with your own timeline that starts from exactly that frame. Never put the words or the main button behind it for more than a second, and keep the whole opening under 2.5 seconds.
+**Your own opening, tied to the business.** Keep the same two parts. In part 1, use CSS under `.wait-hero` to hold the first frame, such as a closed shutter. In part 2, replace the `.from("[data-hero]", …)` line with your own timeline that starts from exactly that frame. Start it when the page opens, never with a scroll trigger, or it stays hidden until someone scrolls. Never put the words or the main button behind it for more than a second, and keep the whole opening under 2.5 seconds.
 
 ## Rules
 
