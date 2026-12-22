@@ -44,15 +44,18 @@ A simple business site normally needs the first three, plus one or two others at
 
 ## Step 1. Ask once
 
-Read their message and skip whatever it already answers. Put the rest in ONE message of at most 5 questions:
+Read their message and skip whatever it already answers. Put the rest in ONE message of at most 6 questions:
 
 1. What is the business or project, and what is it called?
 2. Who is it for, and where are they?
 3. What should a visitor do: call, message, book, buy, sign up?
 4. What real details should be on it: contact, address, hours, services, prices, links?
 5. Any photos, logo, or a website you like the look of?
+6. Want a small cartoon on the page that talks when tapped? A cat, a chai cup, a parrot, a robot, your own product with a face, or none.
 
 End with: "Skip anything you don't have and I'll leave a marked space for it."
+
+If they don't answer the cartoon question, leave it out.
 
 If they say "just make it", or the message already names the business and what it does, start building. If they gave a link to an existing site, open it and reuse its real content.
 
@@ -81,6 +84,8 @@ Default to one self-contained `index.html`, plus an image folder if they gave ph
 ## Step 5. Add movement
 
 Read `references/motion.md` for a tested starting pattern. Load a GSAP helper only if the table above calls for one. Build one main animation tied to what the business does, then quiet feedback on buttons and menus. Don't give every section the same fade.
+
+**Mascot:** if they said yes to a cartoon, or ask for a character or pet, follow `references/mascot.md`. It has five tested characters ready to use.
 
 **3D:** only when they ask for it, or when the product is an object people need to turn around or see inside. Show a still picture first and keep the page working without it.
 

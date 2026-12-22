@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascot starter</title>
+<style>
+/* ===== COPY FROM HERE: styles ===== */
+.mascot{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:40;width:120px;font-weight:600;font-size:15px;line-height:1.35;pointer-events:none}
+.mascot[data-side=left]{right:auto;left:max(12px,env(safe-area-inset-left))}
+.mascot-move{transition:transform .35s cubic-bezier(.16,1,.3,1),visibility .35s}
+.mascot[data-tucked] .mascot-move{transform:translateY(calc(100% + 24px));visibility:hidden}
+.mascot button{pointer-events:auto;font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.mascot-body{display:block;width:100%;touch-action:manipulation}
+.mascot-body svg{display:block;width:100%;height:auto;overflow:visible}
+.mascot-say{position:absolute;right:0;bottom:calc(100% + 4px);width:max-content;max-width:min(230px,70vw);margin:0;padding:9px 13px;border-radius:12px;background:var(--mascot-bubble,#fff);color:var(--mascot-ink,#1d1d1d);box-shadow:0 6px 18px -6px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .2s,visibility .2s}
+.mascot[data-side=left] .mascot-say{right:auto;left:0}
+.mascot[data-talk] .mascot-say{opacity:1;visibility:visible;transform:none}
+.mascot-hide,.mascot-show{width:44px;height:44px;display:grid;place-items:center}
+.mascot-hide{position:absolute;left:-30px;bottom:0}
+.mascot[data-side=left] .mascot-hide{left:auto;right:-30px}
+.mascot-hide i,.mascot-show i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mascot-bubble,#fff);color:var(--mascot-ink,#1d1d1d);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mascot-show{position:absolute;right:0;bottom:0}
+.mascot[data-side=left] .mascot-show{right:auto;left:0}
+.mascot:not([data-off]) .mascot-show,.mascot[data-off] .mascot-move{display:none}
+.mascot :focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:10px}
+.mb{transform-box:fill-box;transform-origin:50% 100%;animation:mb 3.2s ease-in-out infinite}
+.ml{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:ml 4.6s infinite}
+.mw{transform-box:fill-box;transform-origin:0 100%;animation:mw 2.4s ease-in-out infinite alternate}
+.mascot[data-hop] .mb{animation:mh .5s ease-out}
+@keyframes mb{50%{transform:scaleY(1.025)}}
+@keyframes ml{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
+@keyframes mw{to{transform:rotate(14deg)}}
+@keyframes mh{0%{transform:scale(1.1,.86)}45%{transform:translateY(-12px) scale(.95,1.06)}100%{transform:none}}
+@media (max-width:620px){.mascot{width:84px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.mascot *{animation:none!important;transition:none!important}}
+@media print{.mascot{display:none}}
+/* ===== END styles ===== */
+body{margin:0;font-family:system-ui,sans-serif;background:#eef1ea;color:#1d1d1d}
+main{max-width:640px;margin:auto;padding:32px 20px 180px}
+main button,main a{min-height:44px;padding:8px 14px;font:inherit}
+.fill{height:1100px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mascot starter</h1>
+<p>Pick one to try it in the corner.</p>
+<p id="pick"></p>
+<div class="fill"></div>
+<p style="text-align:right"><a href="#" id="corner">A link in the corner</a></p>
+</main>
+
+<!-- ===== COPY ONLY THE ONE CHARACTER YOU USE ===== -->
+<template id="mascot-cat"><svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="40" ry="5" opacity=".2"/><g class="mb"><path class="mw" d="M88 112c26 2 30-22 20-34" fill="none" stroke="#D9772B" stroke-width="10" stroke-linecap="round"/><path d="M30 120c-6-30 6-52 30-52s36 22 30 52z" fill="#EF9640"/><path d="M46 120c-2-20 4-32 14-32s16 12 14 32z" fill="#FFE9CC"/><path d="M26 22l8 24 18-14zM94 22l-8 24-18-14z" fill="#D9772B"/><path d="M31 29l5 13 9-7zM89 29l-5 13-9-7z" fill="#F7B7A8"/><ellipse cx="60" cy="54" rx="35" ry="29" fill="#EF9640"/><path d="M60 26v13M50 28l2 9M70 28l-2 9" stroke="#C4621C" stroke-width="4" stroke-linecap="round"/><ellipse cx="46" cy="53" rx="9" ry="10" fill="#fff"/><ellipse cx="74" cy="53" rx="9" ry="10" fill="#fff"/><g class="mp" fill="#222"><ellipse cx="46" cy="54" rx="4" ry="6"/><ellipse cx="74" cy="54" rx="4" ry="6"/></g><g class="ml" fill="#EF9640"><rect x="36" y="42" width="20" height="22"/><rect x="64" y="42" width="20" height="22"/></g><path d="M56 65h8l-4 5z" fill="#A8432F"/><path d="M60 70c0 6-8 7-10 3M60 70c0 6 8 7 10 3" fill="none" stroke="#7A3417" stroke-width="2.4" stroke-linecap="round"/><path d="M22 62l-14-3M22 68l-13 3M98 62l14-3M98 68l13 3" stroke="#B3703A" stroke-width="2" stroke-linecap="round"/></g></svg></template>
+
+<template id="mascot-chai"><svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="58" cy="122" rx="42" ry="5" opacity=".2"/><path class="mw" d="M48 34c-8-10 8-14 0-26M66 34c-8-10 8-14 0-26" fill="none" stroke="#A9A9A9" stroke-width="4" stroke-linecap="round"/><g class="mb"><path d="M88 62c26-6 28 32-4 32" fill="none" stroke="#1B7F79" stroke-width="9" stroke-linecap="round"/><path d="M20 44h76l-9 66c-1 6-5 9-10 9H39c-5 0-9-3-10-9z" fill="#2AA39B"/><path d="M23 66h70l-2 12H25z" fill="#F6D55C"/><ellipse cx="58" cy="44" rx="38" ry="9" fill="#1B7F79"/><ellipse cx="58" cy="45" rx="31" ry="6" fill="#B5703A"/><circle cx="45" cy="76" r="10" fill="#fff"/><circle cx="71" cy="76" r="10" fill="#fff"/><g class="mp" fill="#222"><circle cx="45" cy="77" r="5"/><circle cx="71" cy="77" r="5"/></g><g class="ml" fill="#1B7F79"><rect x="34" y="65" width="22" height="22" rx="6"/><rect x="60" y="65" width="22" height="22" rx="6"/></g><path d="M48 96c5 8 15 8 20 0z" fill="#0F4B47"/></g></svg></template>
+
+<template id="mascot-parrot"><svg viewBox="0 0 120 130" aria-hidden="true"><rect x="14" y="108" width="92" height="8" rx="4" fill="#8A5A2B"/><g class="mb"><path d="M50 96l-6 32 14-6 4-26z" fill="#2C7D32"/><path d="M60 20c26 0 34 22 32 46-2 26-14 42-32 42S30 92 28 66c-2-24 6-46 32-46z" fill="#4CAF50"/><path d="M60 62c14 0 20 12 18 24-2 13-9 20-18 20s-16-7-18-20c-2-12 4-24 18-24z" fill="#B7E07A"/><path d="M29 60c-10 14-8 32 4 42 6-12 6-28-4-42zM91 60c10 14 8 32-4 42-6-12-6-28 4-42z" fill="#2C7D32"/><path d="M34 58c16 10 36 10 52 0" fill="none" stroke="#D83A56" stroke-width="5" stroke-linecap="round"/><path class="mw" d="M58 21c-6-8-2-14 4-17 0 6 6 8 4 17z" fill="#2C7D32"/><circle cx="45" cy="42" r="10" fill="#fff"/><circle cx="75" cy="42" r="10" fill="#fff"/><g class="mp" fill="#222"><circle cx="45" cy="42" r="5"/><circle cx="75" cy="42" r="5"/></g><g class="ml" fill="#4CAF50"><rect x="34" y="31" width="22" height="22"/><rect x="64" y="31" width="22" height="22"/></g><path d="M50 44c3-7 17-7 20 0 1 9-5 14-10 18-5-4-11-9-10-18z" fill="#E4572E"/><path d="M46 107v8M54 107v8M66 107v8M74 107v8" stroke="#E0A030" stroke-width="4" stroke-linecap="round"/></g></svg></template>
+
+<template id="mascot-robot"><svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="36" ry="5" opacity=".2"/><g class="mb"><g class="mw"><path d="M60 26V12" stroke="#5E5E8A" stroke-width="4"/><circle cx="60" cy="9" r="6" fill="#F05D5E"/></g><rect x="38" y="80" width="44" height="32" rx="9" fill="#6C63C7"/><rect x="48" y="88" width="24" height="12" rx="3" fill="#CFCBF7"/><path d="M38 90c-14 0-16 8-15 16M82 90c14 0 16-8 15-18" fill="none" stroke="#5E5E8A" stroke-width="7" stroke-linecap="round"/><path d="M48 112v7M72 112v7" stroke="#5E5E8A" stroke-width="9" stroke-linecap="round"/><rect x="22" y="26" width="76" height="52" rx="16" fill="#8F87E8"/><rect x="30" y="34" width="60" height="36" rx="10" fill="#24214D"/><rect x="15" y="44" width="7" height="16" rx="3" fill="#5E5E8A"/><rect x="98" y="44" width="7" height="16" rx="3" fill="#5E5E8A"/><g class="mp" fill="#7CF5D0"><rect x="41" y="43" width="9" height="13" rx="4"/><rect x="70" y="43" width="9" height="13" rx="4"/></g><g class="ml" fill="#24214D"><rect x="36" y="39" width="19" height="19"/><rect x="65" y="39" width="19" height="19"/></g><path d="M53 62c4 5 10 5 14 0" fill="none" stroke="#7CF5D0" stroke-width="3" stroke-linecap="round"/></g></svg></template>
+
+<!-- An example of "your own product": a bakery's loaf. Redraw this one for the business. -->
+<template id="mascot-product"><svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="42" ry="5" opacity=".2"/><g class="mb"><path d="M42 110v10M78 110v10" stroke="#7A4517" stroke-width="7" stroke-linecap="round"/><path d="M24 62C6 56 10 24 36 26c6-10 42-10 48 0 26-2 30 30 12 36v44c0 5-3 8-8 8H32c-5 0-8-3-8-8z" fill="#B96F2A"/><path d="M32 60c-14-6-10-26 8-25 8-8 32-8 40 0 18-1 22 19 8 25v42c0 3-2 5-5 5H37c-3 0-5-2-5-5z" fill="#FBE3B5"/><circle cx="47" cy="62" r="9" fill="#fff" stroke="#D9AE6A" stroke-width="1.5"/><circle cx="73" cy="62" r="9" fill="#fff" stroke="#D9AE6A" stroke-width="1.5"/><g class="mp" fill="#222"><circle cx="47" cy="63" r="4.5"/><circle cx="73" cy="63" r="4.5"/></g><g class="ml" fill="#FBE3B5"><rect x="37" y="52" width="20" height="20"/><rect x="63" y="52" width="20" height="20"/></g><path d="M50 79c4 9 16 9 20 0z" fill="#8C3B2A"/><circle cx="38" cy="77" r="4.5" fill="#F4A98C"/><circle cx="82" cy="77" r="4.5" fill="#F4A98C"/><path d="M26 78l-13-7M94 78l13-12" stroke="#B96F2A" stroke-width="6" stroke-linecap="round"/></g></svg></template>
+
+<!-- ===== COPY FROM HERE: script ===== -->
+<script>
+function addMascot({ who, name, lines, side = "right" }) {
+  document.querySelector(".mascot")?.remove();
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const box = document.createElement("div");
+  box.className = "mascot"; box.dataset.side = side;
+  box.innerHTML = `<div class="mascot-move"><p class="mascot-say" aria-live="polite"></p><button class="mascot-body" type="button"></button>
+    <button class="mascot-hide" type="button"><i><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i></button></div>
+    <button class="mascot-show" type="button"><i><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i></button>`;
+  const $ = s => box.querySelector(s), body = $(".mascot-body"), say = $(".mascot-say"), hide = $(".mascot-hide"), show = $(".mascot-show");
+  body.append(document.getElementById("mascot-" + who).content.cloneNode(true));
+  body.setAttribute("aria-label", `${name}. Press to hear it talk`);
+  hide.setAttribute("aria-label", `Hide the ${name.toLowerCase()}`);
+  show.setAttribute("aria-label", `Show the ${name.toLowerCase()}`);
+  document.body.append(box);
+
+  const store = v => { try { if (v === undefined) return localStorage.getItem("mascot-off"); v ? localStorage.setItem("mascot-off", "1") : localStorage.removeItem("mascot-off"); } catch { return null; } };
+  let next = 0, timer;
+  const hush = () => box.removeAttribute("data-talk");
+  const talk = () => { say.textContent = lines[next++ % lines.length]; box.dataset.talk = ""; clearTimeout(timer); timer = setTimeout(hush, 4000); };
+  body.onclick = () => { talk(); box.removeAttribute("data-hop"); void box.offsetWidth; box.dataset.hop = ""; setTimeout(() => box.removeAttribute("data-hop"), 520); };
+  const off = (v, move) => { box.toggleAttribute("data-off", v); store(v); hush(); if (move) (v ? show : body).focus({ preventScroll: true }); tuck(); };
+  hide.onclick = () => off(true, true); show.onclick = () => off(false, true);
+
+  /* slip out of the way when it would cover something people need to press, or while they type */
+  function tuck() {
+    const w = body.offsetWidth, h = body.offsetHeight, r = box.getBoundingClientRect();
+    const a = { l: r.left - 12, r: r.left + w + 12, b: innerHeight, t: innerHeight - h - 12 };
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+    const covers = !box.hasAttribute("data-off") && [...document.querySelectorAll("a[href],button,input,textarea,select,summary,[role=button]")].some(e => {
+      if (box.contains(e)) return false;
+      const q = e.getBoundingClientRect();
+      return q.width && q.height && q.left < a.r && q.right > a.l && q.top < a.b && q.bottom > a.t;
+    });
+    box.toggleAttribute("data-tucked", typing || covers);
+  }
+  let wait; const later = () => { clearTimeout(wait); wait = setTimeout(tuck, 90); };
+  addEventListener("scroll", later, { passive: true }); addEventListener("resize", later);
+  document.addEventListener("focusin", later); document.addEventListener("focusout", later); document.addEventListener("click", later);
+
+  if (!quiet) document.addEventListener("pointermove", e => {
+    const p = $(".mp"); if (!p) return;
+    const r = body.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * .42, d = Math.hypot(x, y) || 1, k = Math.min(3.4, d / 22);
+    p.setAttribute("transform", `translate(${(x / d * k).toFixed(1)} ${(y / d * k).toFixed(1)})`);
+  }, { passive: true });
+
+  if (store()) box.dataset.off = ""; else setTimeout(() => { if (!box.hasAttribute("data-tucked") && !next) talk(); }, 2500);
+  tuck();
+}
+</script>
+<!-- ===== END script. Then call it once, with lines written for this business: ===== -->
+<script>
+const DEMO = {
+  cat: ["Cat", ["Five more minutes, please.", "Purr. Again.", "I was not asleep."]],
+  chai: ["Chai cup", ["Careful, I’m hot.", "One biscuit? Fine, two.", "Stop. You’ll spill me."]],
+  parrot: ["Parrot", ["Hello! Hello!", "Did you see the menu?", "I heard that."]],
+  robot: ["Robot", ["Beep. Hello, human.", "Button pressed: me.", "Running on snacks."]],
+  product: ["Loaf", ["I’m on a roll.", "Squeeze gently, please.", "You knead me."]]
+};
+for (const [who, [name, lines]] of Object.entries(DEMO)) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.onclick = () => addMascot({ who, name, lines }); pick.append(b, " ");
+}
+addMascot({ who: "cat", name: "Cat", lines: DEMO.cat[1] });
+</script>
+</body>
+</html>

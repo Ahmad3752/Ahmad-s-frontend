@@ -33,6 +33,8 @@ It helps to have your phone number, address, opening hours, prices and a few pho
 
 Want to choose between designs? Add "show me options".
 
+Want a cartoon that sits in the corner and talks when tapped? Ask for a **cat**, a **chai cup**, a **parrot**, a **robot**, or **your own product with a face**. You can also describe your own character. Visitors can hide it.
+
 ## What's inside
 
 | Job | Skills |
