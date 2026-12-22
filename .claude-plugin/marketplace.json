@@ -1,12 +1,12 @@
 {
   "name": "ahmads-frontend",
   "owner": { "name": "Ahmad Ali Javed", "url": "https://github.com/Ahmad3752" },
-  "metadata": { "description": "Ahmad's Frontend: a full website-building team of skills in one install." },
+  "metadata": { "description": "Ahmad's Frontend: a harness that runs the important frontend skills as one team." },
   "plugins": [
     {
       "name": "ahmads-frontend",
       "source": "./",
-      "description": "Describe your business in plain words and get a finished website.",
+      "description": "Build, redesign, review or fix a website. Runs 13 frontend skills on one plan and checks the result in a real browser.",
       "category": "design"
     }
   ]

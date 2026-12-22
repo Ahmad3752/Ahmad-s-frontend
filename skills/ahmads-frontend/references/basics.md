@@ -24,13 +24,16 @@ Short rules that work without any other skill. "Build" applies to every site. Th
 - Real headings, labels on form fields, alt text on photos, visible keyboard focus.
 - Page title, description, language, small tab icon and share preview text.
 - Compress photos, set their width and height, and lazy-load those below the first screen.
+- Write full version numbers for anything loaded from a public server, such as `gsap@3.15.1`.
 - Fonts need sensible fallbacks so the page still looks right if they don't load. Where outside files are blocked, put the font files inside the page.
 
 **Everything must really work**
+- Mark example figures in a demo or dashboard with `data-sample`, and label them as examples for visitors too. Use `<output>` for totals the page works out.
+- For "back to top", link to `#top`. An empty `#` link counts as broken.
 - Every link and button goes somewhere real. Remove any that don't.
 - Anything that looks tappable must respond, including small words such as "Add". A quantity needs both a minus and a plus.
 - Text drawn inside a picture, sign or label must stay inside its edges at every size.
-- If the person hasn't given a phone number or link yet, keep the button visible, say clearly on it or beside it what is missing, and keep every such value in one marked place at the top of the script so it is changed once.
+- If the person hasn't given a phone number or link yet, keep the button visible, say clearly on it or beside it what is missing, put `data-missing="phone number"` on it so the checker lists it as a gap, and keep every such value in one marked place at the top of the script so it is changed once.
 - A plain web page can't receive form messages by itself. Use a WhatsApp, phone or email link, or a form service they already have. Never show "Message sent" when nothing was sent.
 - Use tap-to-call, tap-to-message and a map link when they gave those details.
 - Don't put passwords, private keys or payment card fields in the page. For payments, link to a payment page they already have.

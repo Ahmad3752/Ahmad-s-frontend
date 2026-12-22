@@ -1,0 +1,5 @@
+# What the checker writes while testing
+.taste-skill/
+.harness/report.json
+.harness/*.jpg
+node_modules/

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Bakery</title><meta name="description" content="Fresh bread and naan khatai from Noor Bakery.">
+<link rel="icon" href="data:,"><meta property="og:title" content="Noor Bakery">
+<style>
+body{margin:0;font:18px/1.6 Georgia,serif;background:#fffdf7;color:#2b2118}main,footer{max-width:640px;margin:auto;padding:24px}
+section{min-height:70vh}a,button{font:inherit;color:#7a3b10;display:inline-block;padding:12px 0;min-height:44px}button{padding:8px 16px;background:#7a3b10;color:#fff;border:0}
+label,input{display:block;font:inherit}input{padding:10px;min-width:44px}.pale{color:#d9d2c5}footer{padding-bottom:180px}
+/* mascot styles */
+</style>
+<!-- motion.md part 1 -->
+</head>
+<body>
+<main>
+<h1 data-hero>Bread before sunrise</h1>
+<p data-hero>We open at 7:00 AM and close at 10 pm.</p>
+<a data-hero href="https://wa.me/923001234567">Order on WhatsApp</a>
+<button type="button" id="more" aria-expanded="false" aria-controls="extra">Show our story</button><div id="extra" hidden><p>Our story is a short one about bread.</p></div>
+<section><h2>What we bake</h2><p>Naan khatai costs Rs 1,200 a box.</p><a href="menu.html">See the menu</a> <a href="#visit">Visit us</a></section>
+<section data-reveal><h2>Your order</h2><button type="button" id="plus">Add one box</button> <output id="total">Rs 0</output>
+<form id="ask"><label for="who">Your name</label><input id="who" required><button>Send on WhatsApp</button></form></section>
+<p class="pale">Decorative pale line</p>
+<section id="visit" data-reveal><h2>Visit us</h2><p>[Your street address]</p><a href="tel:+923001234567">Call 0300 1234567</a> <button type="button" data-missing="map link">Map link to come</button></section>
+</main>
+<footer data-reveal><p>Email hello@noorbakery.pk</p></footer>
+<!-- mascot character -->
+<!-- mascot script -->
+<script>
+addMascot({ who: "chai", name: "Chai cup", lines: ["Careful, I’m hot.", "We open at 7am."] });
+let boxes = 0;
+plus.onclick = () => { total.textContent = "Rs " + (++boxes * 1200).toLocaleString("en"); };
+more.onclick = () => { extra.hidden = !extra.hidden; more.setAttribute("aria-expanded", !extra.hidden); };
+ask.addEventListener("submit", e => { e.preventDefault(); location.href = "https://wa.me/923001234567?text=" + encodeURIComponent("Order for " + who.value); });
+</script>
+<!-- motion.md part 2 -->
+</body>
+</html>

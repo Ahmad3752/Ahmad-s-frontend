@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Test page."><link rel="icon" href="data:,"><title>Faults</title>
+<style>body{margin:0;font:18px sans-serif;background:#fff;color:#222}main{padding:24px}.dark{background:#222;color:#555;padding:20px}.never{opacity:0}label,input{display:block}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script></head><body><main>
+<h1 id="opening">Suits that fit</h1>
+<p>Rated 4.9/5 by 2,000+ customers since 1998. Suits from Rs 3,999, open until 11 pm.</p>
+<div class="dark"><p>Grey words on a dark box</p></div>
+<div style="height:900px"></div><section class="never"><h2>This never shows</h2><p>Neither does this line of text.</p></section>
+<form id="f"><label for="n">Name</label><input id="n"><label for="c">Card</label><input id="c" autocomplete="cc-number"><button>Send request</button></form><p id="ok" hidden>Your request was sent.</p>
+</main><script>
+f.addEventListener('submit', e => { e.preventDefault(); ok.hidden = false; });
+// the old mistake: hide the opening after it was already drawn
+setTimeout(() => { opening.style.opacity = 0; setTimeout(() => { opening.style.opacity = 1; }, 300); }, 250);
+</script></body></html>
