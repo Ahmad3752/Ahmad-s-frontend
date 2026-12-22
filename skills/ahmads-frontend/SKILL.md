@@ -58,7 +58,9 @@ End with: "Skip anything you don't have and I'll leave a marked space for it."
 
 No answer about animation means medium. No answer about the cartoon means none.
 
-If they say "just make it", or the message already names the business and what it does, start building. If they gave a link to an existing site, open it and reuse its real content.
+Always send this message before building, even when they already named the business, because the animation and cartoon choices are theirs. Skip it only if they say "just make it" or "don't ask", or if they already answered everything. Ask once: after their reply, build with what you have.
+
+If they gave a link to an existing site, open it and reuse its real content.
 
 **Never invent** prices, reviews, customer names, numbers, awards, addresses or opening hours. Mark each gap on the page like `[Your phone number]` and list the gaps at the end.
 
