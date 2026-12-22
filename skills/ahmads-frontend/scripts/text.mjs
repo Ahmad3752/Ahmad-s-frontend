@@ -36,6 +36,13 @@ export function claims(raw) {
     });
   };
   take('email', /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, m => m[0].toLowerCase());
+  // "4 in the morning" and "four in the morning" are the same as 4am.
+  const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  take('time', /\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?::(\d{2}))?(?:\s+o['’]?clock)?\s+(?:in the (morning|afternoon|evening)|at (night))\b/gi, m => {
+    const h = words.indexOf(m[1].toLowerCase()) + 1 || Number(m[1]);
+    if (h < 1 || h > 12) return null;
+    return 'time ' + minutes(h, m[2], m[3]?.toLowerCase() === 'morning' || (m[4] && (h === 12 || h < 5)) ? 'a' : 'p');
+  });
   take('time', /\b(\d{1,2})(?:[:.](\d{2}))?\s?([ap])\.?m\b\.?/gi, m => 'time ' + minutes(m[1], m[2], m[3]));
   take('time', /\b([01]?\d|2[0-3]):([0-5]\d)\b/g, m => 'time ' + (Number(m[1]) * 60 + Number(m[2])));
   take('price', /(?:\b(?:Rs\.?|PKR|USD|AED|SAR|INR|GBP|EUR)|[$£€₹₨])\s?(\d[\d,]*(?:\.\d+)?)/gi, m => (Number(number(m[1])) ? number(m[1]) : null));

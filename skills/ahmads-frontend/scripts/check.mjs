@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { claims, filler, gaps, linkProblem, readNotes, unpinned, unproven } from './text.mjs';
-import { collect, prepare, pressNext, walk, watch } from './page.mjs';
+import { blank, collect, compare, freeze, prepare, pressNext, walk, watch } from './page.mjs';
 
 const HELP = `Usage: node check.mjs <site folder | page.html | http://localhost:PORT> [--notes file] [--json]
 
@@ -33,7 +33,7 @@ function options(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--json') o.json = true;
     else if (argv[i] === '--notes') o.notes = argv[++i];
-    else if (argv[i] === '--help' || argv[i] === '-h') { console.log(HELP); process.exit(0); }
+    else if (argv[i] === '--help' || argv[i] === '-h') { console.log(HELP); answered = true; process.exit(0); }
     else if (argv[i].startsWith('--') || o.target) throw Error('Unknown option: ' + argv[i] + '\n\n' + HELP);
     else o.target = argv[i];
   }
@@ -113,7 +113,7 @@ function look(target, name, root, cwd) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /** Opens one page at one size and gathers everything the page functions report. */
-async function visit({ browser, openTab, url, width, height, reduced, shot }) {
+async function visit({ browser, openTab, url, width, height, reduced, shot, pressing }) {
   const tab = await openTab(browser);
   let left = 0;   // times the page tried to go somewhere else
   const stop = browser.on(({ method, params, sessionId }) => {
@@ -139,13 +139,14 @@ async function visit({ browser, openTab, url, width, height, reduced, shot }) {
     await sleep(reduced ? 300 : 1500);
     const page = await tab.evaluate(collect);
     const walked = await tab.evaluate(walk);
-    const { data } = await tab.call('Page.captureScreenshot', { format: 'jpeg', quality: 72, captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(walked.height, 14000), scale: 1 } });
-    fs.writeFileSync(shot, Buffer.from(data, 'base64'));
+    const whole = kind => tab.call('Page.captureScreenshot', { ...kind, captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(walked.height, 14000), scale: 1 } }).then(r => r.data);
+    // Pictures are taken with less motion, so everything is in its final place.
+    if (shot) fs.writeFileSync(shot, Buffer.from(await whole({ format: 'jpeg', quality: 72 }), 'base64'));
     // From here on every request is stopped, so pressing "Send" sends nothing.
     await tab.call('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
     const dead = [];
-    let canvas = false, pressed = true;
-    try {
+    let canvas = false, pressed = true, unseen = [];
+    if (pressing) try {
       canvas = await tab.evaluate(prepare);
       for (let i = 0; i < 80; i++) {
         const before = left, one = await tab.evaluate(pressNext);
@@ -153,7 +154,16 @@ async function visit({ browser, openTab, url, width, height, reduced, shot }) {
         if (!one.answered && left === before) dead.push(one);
       }
     } catch { pressed = false; }
-    return { page, walked, dead, pressed, canvas };
+    if (shot) {   // last, because it changes the page
+      if (pressing) { await tab.call('Fetch.disable'); await tab.call('Page.navigate', { url }); await sleep(1200); }
+      const lines = await tab.evaluate(freeze);
+      const before = await whole({ format: 'png' });
+      await tab.evaluate(blank);
+      const after = await whole({ format: 'png' });
+      const desk = await openTab(browser);
+      try { unseen = await desk.evaluate(compare, { before, after, lines }); } finally { await desk.close().catch(() => {}); }
+    }
+    return { page, walked, dead, pressed, canvas, unseen };
   } finally { stop(); await tab.close().catch(() => {}); }
 }
 
@@ -241,10 +251,13 @@ async function main() {
     const url = files ? server.url(target) : target;
     const shot = kind => { const f = path.join(out, (i ? page.replace(/\W+/g, '-') + '-' : '') + kind + '.jpg'); pictures.push(f); return f; };
     const common = { browser, openTab: browserKit.openTab, url };
-    const [bundled, phone, desk] = await Promise.all([
-      look(target, 'page' + (i + 1), files && root, out),
-      visit({ ...common, width: 390, height: 844, reduced: false, shot: shot('phone') }),
-      visit({ ...common, width: 1440, height: 900, reduced: true, shot: shot('desktop') })
+    // One after the other: two browsers drawing at once slow each other down many times over.
+    const bundled = await look(target, 'page' + (i + 1), files && root, out);
+    const [phone, desk, phoneStill, deskMoving] = await Promise.all([
+      visit({ ...common, width: 390, height: 844, reduced: false, pressing: true }),
+      visit({ ...common, width: 1440, height: 900, reduced: true, pressing: true, shot: shot('desktop') }),
+      visit({ ...common, width: 390, height: 844, reduced: true, shot: shot('phone') }),
+      visit({ ...common, width: 1440, height: 900, reduced: false })
     ]);
     if (bundled.error) troubles.push(page + ': the bundled design check did not run (' + bundled.error + ').');
     const merged = new Map();   // the same fault at five widths is one fault
@@ -255,7 +268,7 @@ async function main() {
     for (const f of merged.values()) add(f.level === 'fix' || RAISE.has(f.code) ? 'fix' : 'look', f.code, f.where + ' (' + [...f.widths].join(', ') + ' px): ' + f.what);
 
     const p = phone.page;
-    for (const g of [...gaps(p.text), ...gaps(desk.page.text), ...p.missing, ...desk.page.missing]) holes.add(g);
+    for (const g of [...gaps(p.gapText), ...gaps(desk.page.gapText), ...p.missing, ...desk.page.missing]) if (![...holes].some(h => h.toLowerCase() === g.toLowerCase())) holes.add(g);
     const links = [...new Map([...p.links, ...desk.page.links].map(l => [l.raw + l.where, l])).values()].filter(l => !l.gap);
     wordsAndBasics({ add, text: p.text + '\n' + desk.page.text, notes, assets: p.assets, basics: p, hrefs: links.map(l => [l.raw, l.where]) });
     if (!p.h1) add('fix', 'heading', 'The page has no main heading (h1).');
@@ -281,9 +294,14 @@ async function main() {
       else if (SENT.test(code + '\n' + p.hiddenText) && !SENDS.test(code)) add('fix', 'fake-form', f.where + ' tells visitors it was sent, but nothing leaves the page.');
     }
 
-    for (const [view, size] of [[phone, 'phone'], [desk, 'desktop']]) {
+    const unseen = new Set([...phoneStill.unseen, ...desk.unseen]);
+    for (const t of [...unseen].slice(0, 6)) add('fix', 'invisible-text', '"' + t + '" is on the page but nobody can see it (' + [[phoneStill, 'phone'], [desk, 'desktop']].filter(([v]) => v.unseen.includes(t)).map(([, s]) => s).join(', ') + '). Look for a mask, a clip, something on top of it, or text in the background colour.');
+    const hard = Math.max(phoneStill.walked.unmeasured, desk.walked.unmeasured);
+    if (hard) add('look', 'contrast-by-eye', 'Contrast could not be measured for ' + hard + ' text(s) on a picture, gradient or shadow. Check them in the pictures, starting with "' + (desk.walked.example || phoneStill.walked.example) + '".');
+
+    for (const [view, size] of [[phone, 'phone'], [phoneStill, 'phone, less motion'], [desk, 'desktop, less motion'], [deskMoving, 'desktop']]) {
       for (const w of view.page.flash) add('fix', 'flash', w + ' appears, vanishes and comes back while loading. See references/motion.md.');
-      for (const s of view.walked.stuck) add('fix', 'stuck-hidden', s + ' never appears when scrolling (' + size + (size === 'desktop' ? ', less motion' : '') + ').');
+      for (const s of view.walked.stuck) add('fix', 'stuck-hidden', s + ' never appears when scrolling (' + size + ').');
       for (const c of view.walked.pale) add('fix', 'contrast', '"' + c.text + '" is too pale: ' + c.ratio + ':1, needs ' + c.need + ':1.');
       if (view.walked.unscrolled) add('look', 'long-page', 'The page is very long. The end was not checked at ' + size + ' size.');
       if (!view.pressed) add('look', 'press', 'The buttons could not all be pressed at ' + size + ' size. Test them by hand.');
@@ -292,8 +310,7 @@ async function main() {
     }
   };
   try {
-    // Two pages at a time keeps this quick without filling the computer's memory.
-    for (let i = 0; i < list.length; i += 2) await Promise.all(list.slice(i, i + 2).map((t, j) => one(t, i + j).catch(e => troubles.push(nameOf(t) + ': ' + e.message.split('\n')[0]))));
+    for (const [i, t] of list.entries()) await one(t, i).catch(e => troubles.push(nameOf(t) + ': ' + e.message.split('\n')[0]));
     await Promise.all([...outside].slice(0, 25).map(async ([u, uses]) => {
       const answer = await reach(u);
       if (answer !== 'ok') for (const [add, where] of uses) add(answer === 'not found' ? 'fix' : 'look', 'broken-link', where + ' points to ' + u + ' (' + answer + ').');
@@ -324,4 +341,8 @@ async function main() {
   process.exitCode = { PASS: 0, FAIL: 1, INCOMPLETE: 2 }[status];
 }
 
-main().catch(e => { console.error(e.message); process.exitCode = 2; });
+// Never end without an answer: silence could be taken for a pass.
+let answered = false;
+process.on('exit', code => { if (!answered) { console.error('INCOMPLETE: the check stopped before it finished (code ' + code + '). Run it again.'); process.exitCode = 2; } });
+const alive = setInterval(() => {}, 1000);
+main().catch(e => { console.error(e.message); process.exitCode = 2; }).finally(() => { answered = true; clearInterval(alive); });

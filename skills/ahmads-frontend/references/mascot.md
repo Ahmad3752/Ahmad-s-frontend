@@ -12,7 +12,7 @@ A small cartoon character that sits in the corner of the site, blinks, follows t
 | `robot` | A small robot | Apps, tech, computer services |
 | `product` | Their own product with a face | Any business that sells one clear thing |
 
-If they say yes without choosing, use their own product when it draws well: a loaf for a bakery, scissors for a tailor, a football for a club. Otherwise take the closest fit from the table. They can also describe any other animal or object, and you draw it.
+If they say yes without choosing, use their own product when it draws well: the thing this bakery is known for, scissors for a tailor, a football for a club. Draw it fresh: the loaf in the file is only an example, and two bakeries should not get the same one. Otherwise take the closest fit from the table. They can also describe any other animal or object, and you draw it.
 
 For a clinic, law office, funeral service or another serious place, say in one line that a cartoon may feel out of place, then do as they choose.
 
@@ -35,6 +35,7 @@ addMascot({ who: "chai", name: "Chai cup", lines: ["Careful, I’m hot.", "We op
 - One mascot per site. The site must work fully without it.
 - Write 3 to 6 short lines in the site's language. Mix a joke with something useful. Facts such as hours and prices must be ones the person gave.
 - It speaks once by itself, then only when tapped. No sound, no nagging and no fake urgency.
+- It speaks by itself only where the bubble covers no words or buttons. Leave a quiet corner in the opening if you want it to be heard.
 - Keep the hide button. Keep the code that moves it away from buttons, links and typing.
 - Draw original characters only. If they ask for a famous cartoon, offer an original one with the same kind of personality.
 - If the site already has a strong main animation, keep the mascot calm so they don't compete.

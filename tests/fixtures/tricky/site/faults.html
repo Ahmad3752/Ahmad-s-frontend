@@ -4,7 +4,8 @@
 <h1 id="opening">Suits that fit</h1>
 <p>Rated 4.9/5 by 2,000+ customers since 1998. Suits from Rs 3,999, open until 11 pm.</p>
 <div class="dark"><p>Grey words on a dark box</p></div>
-<div style="height:900px"></div><section class="never"><h2>This never shows</h2><p>Neither does this line of text.</p></section>
+<section style="mask:linear-gradient(transparent,transparent)"><h2>Masked order slip</h2></section><p style="color:#fff">White words on white</p>
+<div data-missing="Shop address"><p>[shop address] here</p></div><div style="height:900px"></div><section class="never"><h2>This never shows</h2><p>Neither does this line of text.</p></section>
 <form id="f"><label for="n">Name</label><input id="n"><label for="c">Card</label><input id="c" autocomplete="cc-number"><button>Send request</button></form><p id="ok" hidden>Your request was sent.</p>
 </main><script>
 f.addEventListener('submit', e => { e.preventDefault(); ok.hidden = false; });

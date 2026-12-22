@@ -61,13 +61,14 @@ Load a helper with the Skill tool. Its name may carry the plugin's prefix, such 
 | Build quality | `impeccable` | Every new site or redesign. Read only `reference/craft-floor.md` in its folder before building |
 | Layout ideas | `design-taste-frontend` | The layout feels ordinary, or the site is a portfolio, product page or dashboard. Needs Node |
 | Colours, fonts, charts, Urdu or Arabic | `ui-ux-pro-max` | One narrow search when a choice is uncertain. Needs Python |
-| Main animation | `gsap-core`, `gsap-timeline` | The main animation has several steps |
-| Scroll effects | `gsap-scrolltrigger` | Something is pinned or follows the scroll |
+| Main animation | `gsap-timeline` | The main animation has several steps |
+| GSAP basics | `gsap-core` | Only if `references/motion.md` and `gsap-timeline` don't answer a question |
+| Scroll effects | `gsap-scrolltrigger` | Something is pinned, or a scroll effect goes beyond the pattern in `references/motion.md` |
 | Special effects | `gsap-plugins` | Text splitting, line drawing, dragging or layout changes |
 | React / Vue or Svelte | `gsap-react` / `gsap-frameworks` | Only in those projects |
 | Slow animation | `gsap-performance`, `gsap-utils` | It stutters, or needs mouse or scroll maths |
 
-A simple business site normally needs the first three, plus one or two others at most.
+A simple business site needs the first three plus **at most two** more, even if more rows seem to fit. Choose the two for the hardest parts.
 
 ## Step 1. Ask once
 
@@ -85,7 +86,7 @@ End with: "Skip anything you don't have and I'll leave a marked space for it."
 
 No answer about animation means medium. No answer about the cartoon means none.
 
-For a build or redesign, always send this message before starting, even when they already named the business, because the animation and cartoon choices are theirs. Skip it only if they say "just make it" or "don't ask", or if they already answered everything. Ask once: after their reply, build with what you have.
+For a build or redesign, always send this message before starting, even when they already named the business, because the animation and cartoon choices are theirs. Skip it only if they say "just make it" or "don't ask", or if they already gave the name, the main action, the animation level and the cartoon choice. Anything else missing becomes a marked gap. Ask once: after their reply, build with what you have.
 
 If they gave a link to an existing site, open it and reuse its real content.
 
@@ -111,7 +112,9 @@ Write all the real text before building. The top of the page must say what this 
 
 Helper: `impeccable`, craft floor only. Always read "Build" in `references/basics.md`; it covers beginner problems the helpers don't, such as contact forms that send nowhere.
 
-Default to one self-contained `site/index.html`, plus an image folder if they gave photos.
+Default to one `site/index.html` with its styles and scripts inside, plus an image folder if they gave photos. Fonts from Google and GSAP from its public server are fine. Put them inside the page only where outside files are blocked.
+
+The craft floor asks for one animated moment. For movement, ignore it and follow the level in the notes.
 
 ## Step 5. Add movement
 
@@ -142,13 +145,13 @@ For a framework project, start its local server and give that address instead, s
 - **FIX:** correct the cause in the site, then run it again. Never hide a fault to make the check pass, and never add something to Facts unless the person gave it.
 - **LOOK:** decide for yourself. Fix it if a visitor would notice.
 - **GAP:** goes in the list for the person.
-- **A FIX that is truly right for this site** can be accepted with a line in the notes, with the reason: `- contrast | part of the message | the owner's brand colour`.
+- **A FIX that is truly right for this site, or that you have proved is a mistake by the checker,** can be accepted with a line in the notes, with the reason: `- contrast | part of the message | the owner's brand colour`. For a mistake, start the reason with "checker mistake:" and say how you proved it.
 - **After 4 rounds,** stop. Hand over the site and say plainly what is still wrong.
 - **INCOMPLETE, or no Node:** say so in one plain sentence when you deliver, and do the list below by eye with whatever browser or screenshot tool you have.
 
 Passing means nothing is broken. It doesn't mean the site is good, so also:
 
-1. Look at `phone.jpg` and `desktop.jpg` in `.harness/`. Nothing cut off, overlapping, cramped or empty.
+1. Look at `phone.jpg` and `desktop.jpg` in `.harness/`. They show the page at rest, with less motion. Nothing cut off, overlapping, cramped or empty.
 2. Complete the main action from start to finish, as a visitor would.
 3. Watch the animations while scrolling slowly, then fast, down and back up. Check they match the level the person chose, and that nothing stays hidden. Then check the page with reduced motion.
 4. Ask: would this owner be proud to send it to a customer today? If not, fix the weakest part.

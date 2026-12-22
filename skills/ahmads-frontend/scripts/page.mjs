@@ -35,9 +35,17 @@ export function collect() {
   const h = window.__harness || { flash: [], submit: [], click: [] };
 
   // Live totals and marked samples are worked out by the page, so they are not claims.
-  const live = [...document.querySelectorAll('output,[aria-live],[data-sample]')].map(e => e.innerText).filter(Boolean);
-  let text = document.body.innerText;
-  for (const t of live) text = text.replace(t, ' ');
+  // They are taken out of the layout for a moment: cutting their text out of the page's text
+  // could hit another number, and turn "Rs 220" into "Rs 22".
+  const without = selector => {
+    const off = [...document.querySelectorAll(selector)].map(e => [e, e.getAttribute('style')]);
+    for (const [e] of off) e.style.setProperty('display', 'none', 'important');
+    const text = document.body.innerText;
+    for (const [e, style] of off) if (style === null) e.removeAttribute('style'); else e.setAttribute('style', style);
+    return text;
+  };
+  const text = without('output,[aria-live],[data-sample]');
+  const gapText = without('[data-missing]');
 
   const links = [...document.querySelectorAll('a[href]')].map(a => ({
     raw: a.getAttribute('href'), href: a.href, where: where(a), gap: !!a.closest('[data-missing]') || /\[[^\]]+\]/.test(label(a)),
@@ -58,7 +66,7 @@ export function collect() {
   const hiddenText = [...document.querySelectorAll('body *')].filter(e => !e.children.length && e.textContent.trim() && !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(e.tagName) && !shown(e)).map(e => e.textContent.trim()).join('\n').slice(0, 20000);
 
   return {
-    text, hiddenText, links, forms,
+    text, gapText, hiddenText, links, forms,
     missing: [...document.querySelectorAll('[data-missing]')].map(e => e.dataset.missing || label(e)).filter(Boolean),
     flash: h.flash.filter(e => !h.flash.some(o => o !== e && o.contains(e))).slice(0, 3).map(where),
     cards: [...document.querySelectorAll('input')].filter(i => /^cc-/.test(i.autocomplete) || /card.?num|cvv|cvc/i.test(i.name + ' ' + i.id)).map(where),
@@ -94,6 +102,7 @@ export async function walk() {
   const rgba = color => { paint.clearRect(0, 0, 1, 1); paint.fillStyle = color; paint.fillRect(0, 0, 1, 1); const d = paint.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const over = (top, under) => [0, 1, 2].map(i => top[i] * top[3] + under[i] * (1 - top[3]));
   const lum = c => c.slice(0, 3).reduce((s, v, i) => { v /= 255; return s + [0.2126, 0.7152, 0.0722][i] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+  let unmeasured = 0, example = '';
   const pale = new Map();
   const measured = new Set();
   const contrast = () => {
@@ -120,7 +129,7 @@ export async function walk() {
         if (c[3] > 0) layers.push(c);
         if (c[3] === 1) break;
       }
-      if (!known) continue;
+      if (!known) { unmeasured++; example ||= label(el); continue; }
       let back = [255, 255, 255];
       for (const c of layers.reverse()) back = over(c, back);
       const text = over(rgba(style.webkitTextFillColor || style.color), back);
@@ -150,12 +159,79 @@ export async function walk() {
       break;
     }
   }
+  // On a slow computer an entrance can start late, so go back to each one and give it time.
+  const until = Date.now() + 9000;
+  for (const el of [...waiting]) {
+    if (Date.now() > until) break;
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    for (let i = 0; i < 20 && waiting.has(el); i++) {
+      await sleep(100);
+      if (getComputedStyle(el).visibility === 'visible' && opacity(el) > 0.05) waiting.delete(el);
+    }
+  }
   // Name the outermost hidden things only.
   const stuck = [...waiting].filter(el => ![...waiting].some(o => o !== el && o.contains(el)));
   const height = document.documentElement.scrollHeight;
   scrollTo({ top: 0, behavior: 'instant' });
   await sleep(150);
-  return { stuck: stuck.slice(0, 5).map(el => el.tagName.toLowerCase() + ' "' + (label(el) || el.alt || '') + '"'), pale: [...pale.values()].slice(0, 8), height, unscrolled: height > step * 45 };
+  return { stuck: stuck.slice(0, 5).map(el => el.tagName.toLowerCase() + ' "' + (label(el) || el.alt || '') + '"'), pale: [...pale.values()].slice(0, 8), unmeasured, example, height, unscrolled: height > step * 45 };
+}
+
+/** Lists every line of text that should be visible, and stops movement so two pictures can be compared. */
+export function freeze() {
+  const css = document.createElement('style');
+  css.textContent = '*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}.mascot{visibility:hidden!important}.mascot *{visibility:hidden!important}';
+  document.head.append(css);
+  // Bars that stay on screen would cover the text behind them in a full-page picture.
+  for (const e of document.querySelectorAll('body *')) if (/fixed|sticky/.test(getComputedStyle(e).position)) e.style.setProperty('visibility', 'hidden', 'important');
+  const tucked = el => {
+    for (let p = el; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.position === 'fixed' || (s.clip !== 'auto' && s.position === 'absolute')) return true;
+      if (s.display !== 'inline' && (p.offsetWidth <= 2 || p.offsetHeight <= 2)) return true;       // words for screen readers only
+      if (s.overflowX !== 'visible' && p.scrollWidth > p.clientWidth + 8) return true;              // a row that slides
+      if (/auto|scroll/.test(s.overflowY) && p.scrollHeight > p.clientHeight + 8) return true;
+    }
+    return false;
+  };
+  const lines = [];
+  const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = nodes.nextNode()) && lines.length < 600;) {
+    const el = n.parentElement, text = n.data.trim().replace(/\s+/g, ' ');
+    if (!/[\p{L}\p{N}]{2}/u.test(text) || el.closest('script,style,noscript,template,svg,[aria-hidden=true],[inert],.mascot')) continue;
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || /text/.test(getComputedStyle(el).webkitBackgroundClip) || tucked(el)) continue;
+    const range = document.createRange(); range.selectNodeContents(n);
+    const boxes = [...range.getClientRects()].filter(r => r.width > 4 && r.height > 4).map(r => [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round));
+    if (boxes.length && boxes.every(b => b[0] >= 0 && b[1] >= 0 && b[0] < innerWidth)) lines.push({ text: text.slice(0, 60), boxes });
+  }
+  return lines;
+}
+
+/** Makes all text see-through for the second picture. */
+export function blank() {
+  const css = document.createElement('style');
+  css.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}';
+  document.head.append(css);
+  return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
+}
+
+/** Runs in an empty tab: text is invisible when both pictures are the same in all of its boxes. */
+export async function compare({ before, after, lines }) {
+  const read = async data => {
+    const image = await createImageBitmap(await (await fetch('data:image/png;base64,' + data)).blob());
+    const c = new OffscreenCanvas(image.width, image.height).getContext('2d', { willReadFrequently: true });
+    c.drawImage(image, 0, 0);
+    return c;
+  };
+  const [a, b] = await Promise.all([read(before), read(after)]);
+  const seen = ([x, y, w, h]) => {
+    if (y + h > a.canvas.height) return true;   // below the picture, so not judged
+    const p = a.getImageData(x, y, w, h).data, q = b.getImageData(x, y, w, h).data;
+    let changed = 0;
+    for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 24 && ++changed > 3) return true;
+    return false;
+  };
+  return lines.filter(l => !l.boxes.some(seen)).map(l => l.text);
 }
 
 /** Gets ready to press things: anything that would open, ask or send is noted and goes no further. */
@@ -176,13 +252,13 @@ export async function prepare() {
   swap(navigator, 'share', async () => act());
   for (const type of ['submit', 'invalid', 'toggle', 'beforetoggle', 'play', 'pause']) document.addEventListener(type, act, true);
 
-  const noisy = new Set();
+  const noisy = new Map();   // how often each part changed by itself
   let idle = true, changed = false;
   new MutationObserver(list => {
     for (const m of list) {
       const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
       if (!el || el.closest('.mascot')) continue;
-      if (idle) noisy.add(el); else if (!noisy.has(el)) changed = true;
+      if (idle) noisy.set(el, (noisy.get(el) || 0) + 1); else if (!(noisy.get(el) > 2)) changed = true;
     }
   }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
   await sleep(450);   // what moves by itself doesn't count as an answer to a press

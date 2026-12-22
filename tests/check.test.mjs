@@ -15,9 +15,9 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ahmads-frontend-test-'));
 after(() => fs.rmSync(work, { recursive: true, force: true }));
 
 const copy = name => { const to = path.join(work, name + Math.random().toString(36).slice(2, 7)); fs.cpSync(path.join(tests, 'fixtures', name), to, { recursive: true }); return to; };
-const check = (target, { cwd = work, env = {}, args = [] } = {}) => new Promise(resolve => {
-  execFile(process.execPath, [path.join(skill, 'scripts/check.mjs'), target, '--json', ...args], { cwd, env: { ...process.env, ...env }, timeout: 60000, maxBuffer: 1e7 },
-    (error, stdout, stderr) => resolve({ exit: error ? error.code : 0, stderr, report: stdout ? JSON.parse(stdout) : { error: stderr } }));
+const check = (target, { cwd = work, env = {}, args = [] } = {}) => new Promise((resolve, reject) => {
+  execFile(process.execPath, [path.join(skill, 'scripts/check.mjs'), target, '--json', ...args], { cwd, env: { ...process.env, ...env }, timeout: 90000, maxBuffer: 1e7 },
+    (error, stdout, stderr) => (stdout || /Only a local/.test(stderr) ? resolve : reject)(!stdout && !/Only a local/.test(stderr) ? Error('The checker gave no report. ' + 'Exit ' + error?.code + ' ' + (error?.signal || '') + '. ' + stderr) : { exit: error ? error.code : 0, stderr, report: stdout ? JSON.parse(stdout) : null }));
 });
 const codes = list => new Set(list.map(f => f.code));
 const on = (report, page) => report.fix.filter(f => f.pages.includes(page));
@@ -63,10 +63,14 @@ test('page and site checks', { concurrency: 1 }, async t => {
     t.test('tricky faults are caught and working parts are left alone', async () => {
       const { report } = await check(path.join(copy('tricky'), 'site'));
       const got = codes(on(report, 'faults.html'));
-      for (const c of ['flash', 'stuck-hidden', 'fake-form', 'card-field', 'unpinned', 'contrast', 'unproven']) assert.ok(got.has(c), 'missed ' + c);
+      for (const c of ['flash', 'stuck-hidden', 'fake-form', 'card-field', 'unpinned', 'contrast', 'unproven', 'invisible-text']) assert.ok(got.has(c), 'missed ' + c);
       const claimsFound = on(report, 'faults.html').filter(f => f.code === 'unproven').map(f => f.what).join('\n');
       for (const c of ['4.9/5', '2,000+', 'since 1998', 'Rs 3,999', '11 pm']) assert.ok(claimsFound.includes(c), 'missed ' + c);
-      assert.deepEqual(on(report, 'fine.html'), []);
+      const unseen = report.fix.filter(f => f.code === 'invisible-text').map(f => f.what).join();
+      assert.match(unseen, /Masked order slip/);
+      assert.match(unseen, /White words on white/);
+      assert.deepEqual(report.gaps, ['Shop address'], 'one gap is listed once');
+      assert.deepEqual(on(report, 'fine.html'), [], 'a counter at 0 does not change Rs 4500');
     }),
     t.test('pressing buttons sends nothing', async () => {
       const got = [];
@@ -111,6 +115,7 @@ test('facts are compared by value, not by spelling', () => {
   const facts = '- Phone: 0300 1234567\n- Hours: 7am to 10pm\n- Price: Rs 1,200\n- Email: a@b.pk';
   assert.deepEqual(unproven('Call +92 300 123 4567. Open 7:00 AM to 22:00. Rs. 1200/- or ₨۱۲۰۰. A@B.pk', facts), []);
   assert.deepEqual(unproven('Rs 1,300, call 0301 7654321, 98% happy, 11 pm', facts).map(c => c.kind).sort(), ['percent', 'phone', 'price', 'time']);
+  assert.deepEqual(unproven('We bake at 4am, rest at 2 pm, close at 9pm', 'We bake at four in the morning, rest at 2 in the afternoon and close at 9 at night'), []);
   assert.deepEqual(unproven('[Rs 999 or your price]', facts), []);
   assert.deepEqual(claims('Total Rs 0, updated 2026-12-22, room 12'), []);
 });

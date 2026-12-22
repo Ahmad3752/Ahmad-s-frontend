@@ -7,6 +7,7 @@ The plugin is now a harness for websites, not only a site builder.
 - **New:** four jobs: build, redesign, review and fix.
 - **New:** one shared notes file that every skill follows and a new chat can carry on from.
 - **New:** an automatic check in a real browser, which has to pass before a site is delivered.
+- **Fixed:** the cartoon no longer speaks by itself over words or buttons.
 - **Fixed:** at every animation level, the opening of a page no longer appears, vanishes and fades back in while loading.
 - **Fixed:** a short section at the very bottom of a page could stay hidden. It now appears.
 - **Fixed:** GSAP is loaded with a full version number, so delivered sites can't change by themselves.
