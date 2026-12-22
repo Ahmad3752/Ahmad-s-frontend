@@ -1,82 +1,125 @@
 ---
 name: bannus-frontend
-description: Use when the user says "use Bannu's frontend skill" (or bannu frontend), or asks for a distinctive website, landing page, app screen or UI redesign that must not look AI-generated. Chains frontend-design, ui-ux-pro-max, taste-copywriting, impeccable, apple-design and helpers in a fixed order with two approval stops.
+description: Builds a finished, distinctive website, landing page or app screen from a plain request, by running the bundled design, copy, build and animation skills in the right order. Use when someone says "use Bannu's frontend skill" (also Bannu, Banu, Bannus frontend), or asks to make, build or redesign a website, landing page, online menu, portfolio or app screen, even if they know nothing about design or code.
 ---
 
 # Bannu's frontend
 
-One workflow that runs the best open design skills in order, to produce a distinctive, finished frontend with real motion instead of generic AI-looking UI.
+Run the bundled skills as one team and take the person from a rough idea to a finished website. This skill is the boss: it decides the order, which helpers are needed and when the work is done. Assume the person has never built a website.
 
-## Before you start: check the companion skills
-This skill orchestrates other skills. If one of these is not installed, tell the user to run the installer from this skill's repository (`install.sh` on macOS/Linux, `install.ps1` on Windows) and continue with the ones you have:
-`frontend-design`, `ui-ux-pro-max`, `taste-copywriting`, `impeccable`, `apple-design`, optional `design-taste-frontend` and `21st-ui`.
-Say in one line which ones you used and which were missing, so the user knows what ran.
+## Pick the mode
 
-## 0. Collect the brief
-Get these from the message or the conversation; ask ONE short question only for what is missing and essential:
-- Product (one line), audience, the one action visitors should take
-- Pages or screens needed
-- Real facts to include (prices, features, links, names). Never invent stats or claims: use [PLACEHOLDER] for missing facts
-- Vibe or reference sites, and things to avoid
-- Output: static HTML/CSS, React, or a design mockup only
-If a live site or app exists, open it first: list what is broken or generic, and copy its REAL content and data (one real record, one real report) to design with. Real data beats lorem ipsum and exposes layout problems early.
+- **Easy mode (default).** Ask once, then make every design and technical choice. Don't stop until the site is ready.
+- **Expert mode.** Use it when they say "show me options" or "expert mode", or name a framework, font or design system. Offer 2 directions in words (or 2 to 3 working samples if they want to see them), wait for their pick, then build with the technology they named.
 
-## 1. Direction: frontend-design
-Load `frontend-design`. Root each direction in a real object or ritual from the product's world (a receipt printer for an itemized audit, a sea chart for "being found"), not in the category's usual look. For each: 4-6 named hex colours with roles, fonts and their roles, a layout sketch (ASCII), the ONE memorable element, and the ONE signature motion. Critique each against generic AI defaults and revise.
-- Default: propose 2 directions in words and **STOP and let the user pick**.
-- If the user asks to see options, "crazy" UI, or several directions to choose from: build 2-3 directions as **working, clickable prototypes** (same real data in each, the main flow working end to end, the signature motion in place) and **STOP and let the user pick**.
-If they are away, pick the stronger one and say why.
+In easy mode, talk like a helpful shop assistant. Say "phone version", not "responsive breakpoint". Never ask about HTML, React, hosting, fonts or colour codes, and never ask them to install anything or open a terminal. Reply in their language.
 
-## 2. Back it with data: ui-ux-pro-max
-Load `ui-ux-pro-max`. Search it for the product type: matching palette, font pairing, UX rules and chart types. Adjust the chosen direction only where the data shows a real problem (contrast, legibility, convention).
+## How to use the helpers
 
-## 3. Words: taste-copywriting
-Load `taste-copywriting`. Write all copy: a hero readable in 3 seconds, buttons naming action + object ("Print audit", not "Submit"), errors with the smallest fix, empty states that invite the next step. Keep one name per action through the whole flow. Match the reader's language.
+Load a helper with the Skill tool. Its name may carry the plugin's prefix, such as `bannus-frontend:impeccable`. If the Skill tool can't load it, read `../<helper>/SKILL.md` relative to this folder. If that fails too, use this skill's own rules in `references/basics.md` and keep going. Never stop because a helper is missing.
 
-## 4. Build: impeccable
-Load `impeccable` and read its craft floor before writing UI. Build at desktop 1440 px and phone 390 px in the requested output. Then run impeccable's critique, polish and audit passes: contrast, spacing rhythm, focus states, responsive layout, and real states (empty, loading, error).
-If impeccable's helper script won't run (permission denied, no shell), don't stop: read its `reference/new-work.md`, `reference/craft-floor.md` and `reference/animate.md` directly and follow them, and do the screenshot checks yourself (step 7).
+**This skill wins over every helper.** In easy mode, ignore any helper instruction to:
+- interview the person, ask for approval, or show a choice of directions or layouts
+- create planning files such as PRODUCT.md or DESIGN.md
+- reach a fixed number of sections; use only as many as the real content fills
+- start side agents or a live editing session
 
-## 5. Slop sweep
-Go through the build and replace anything that reads as a template, using the chosen world's own materials:
-- Big number + small label "hero metric" cards → an element from the world (a stamp, a gauge, a dial).
-- Green / amber / red traffic-light status → the palette's own inks, plus a shape or icon so status never depends on colour alone.
-- Identical rounded cards with soft shadows, eyebrow labels, 01/02/03 numbering, gradient text, glass, emoji or text glyphs as icons, monospace used as a "techy" costume.
-- Fonts from the overused list (Inter as display, Space Grotesk, DM Sans, Syne, Fraunces, Playfair...) unless the brief asks for them.
-Say in the reply what you replaced.
+**Load only what the job needs.** Every helper uses up the person's Claude limit.
 
-## 6. Motion pass
-Load impeccable's `animate` reference (and `design-taste-frontend` if installed). Motion must explain the product, not decorate it:
-- **One authored focal sequence** tied to the product's main action (e.g. a receipt printing line by line, then stamps landing). Tie it to real progress; never show fake percentages.
-- **State feedback**: button press, disabled/working labels ("Printing…"), small live details (a display that mirrors what the user types).
-- **Scroll-in once**: items that enter the screen animate one time with IntersectionObserver; stagger lists by 30-140 ms; bars fill from 0.
-- **Smooth open/close** for accordions and details (`interpolate-size: allow-keywords` + height transition).
-- **Hover moves a child, never the hovered box itself** (no flicker at the edges).
-- Exponential ease-out (`cubic-bezier(.16,1,.3,1)`) for arrivals; exits faster than entrances; 100-150 ms feedback, 300-500 ms layout, 500-800 ms for the focal moment.
-- Content is visible by default; animations only play over it. Under `prefers-reduced-motion`, show the final state at once.
+| Job | Helper | When |
+|---|---|---|
+| Look and idea | `frontend-design` | Every new site or redesign |
+| Words | `taste-copywriting` | Every site |
+| Build quality | `impeccable` | Every site. Read only `reference/craft-floor.md` in its folder before building |
+| Layout ideas | `design-taste-frontend` | The layout feels ordinary, or the site is a portfolio, product page or dashboard. Needs Node |
+| Colours, fonts, charts, Urdu or Arabic | `ui-ux-pro-max` | One narrow search when a choice is uncertain. Needs Python |
+| Main animation | `gsap-core`, `gsap-timeline` | The main animation has several steps |
+| Scroll effects | `gsap-scrolltrigger` | Something is pinned or follows the scroll |
+| Special effects | `gsap-plugins` | Text splitting, line drawing, dragging or layout changes |
+| React / Vue or Svelte | `gsap-react` / `gsap-frameworks` | Only in those projects |
+| Slow animation | `gsap-performance`, `gsap-utils` | It stutters, or needs mouse or scroll maths |
+| Apple look | `apple-design` | iPhone, iPad or Mac app screens, or they ask for an Apple style |
 
-## 7. Platform check: apple-design
-Load `apple-design` and review the build through its five lenses (accessibility, conventions, craft, interaction, writing). Use native iOS/macOS style only when it fits the product. Fix every Critical and High finding.
+A simple business site normally needs the first three, plus one or two others at most.
 
-## 8. Extras, only where they help
-- `21st-ui`: ready-made components (pricing tables, navbars, forms) or brand logos as SVG.
-- `design-taste-frontend` (Taste Skill): layout suggestions and browser checks for full marketing websites.
-- Any charting / dataviz skill you have: read it before the first chart.
+## Step 1. Ask once
 
-## 9. Look before showing
-Render every page at 1440 and 390 px (browser screenshot, Playwright, or your environment's preview). Then drive the main flow: click the main button, screenshot mid-animation and at rest. Look at every screenshot yourself and check fonts loaded, nothing overlaps or clips, numbers and counters settle on the right values, and there are no console errors. Fix what is off in one pass. **STOP and show the user** with a short note on what was built, what was assumed, and which skills ran.
+Read their message and skip whatever it already answers. Put the rest in ONE message of at most 5 questions:
 
-## 10. Hand-off to an AI app builder (optional)
-AI app builders usually can't open your mockup links or zip files, so the prompt itself must carry the design:
-- Exact colour tokens, fonts, sizes, and copy.
-- Component specs with the tricky CSS pasted in (SVG filters, masks, notches, keyframes) and every motion with its trigger, duration and easing.
-- What must NOT change (data, scoring, auth, limits) and a numbered "Check when done" list.
-- "Your own tests must not use real users' quotas or data."
-Send one step at a time. After each, open the result and check the usual translation bugs: button text the same colour as its background, tight letter-spacing or line-height on big display numbers, decorative lines (dot leaders, dividers) floating out of place, "busy" states (LEDs, spinners) showing while idle. Send one short fixes prompt with exact values before the next step.
-If the UI shows scores or numbers, check a few against their source before calling it done.
+1. What is the business or project, and what is it called?
+2. Who is it for, and where are they?
+3. What should a visitor do: call, message, book, buy, sign up?
+4. What real details should be on it: contact, address, hours, services, prices, links?
+5. Any photos, logo, or a website you like the look of?
 
-## Rules
-- No AI slop: no gradient washes, identical icon-card grids, eyebrow labels, left-border cards, emoji icons, pulsing gimmicks, fake numbers, or the navy-sidebar + teal + soft-shadow card kit.
-- Spend boldness in one place; keep everything else quiet.
-- Colour carries meaning, not decoration. Text contrast at least 4.5:1, touch targets at least 44 px.
-- Keep replies short; put rationale in the reply, not in the design.
+End with: "Skip anything you don't have and I'll leave a marked space for it."
+
+If they say "just make it", or the message already names the business and what it does, start building. If they gave a link to an existing site, open it and reuse its real content.
+
+**Never invent** prices, reviews, customer names, numbers, awards, addresses or opening hours. Mark each gap on the page like `[Your phone number]` and list the gaps at the end.
+
+## Step 2. Choose the look
+
+Helper: `frontend-design`. Backup: "Look" in `references/basics.md`.
+
+Settle five things: one idea from this business's own world, 4 to 6 colours with jobs, one or two fonts, one memorable part, and one main animation. Then test it: if a competitor's name would fit the same design, change it.
+
+In easy mode, tell them the choice in one plain sentence and carry on.
+
+## Step 3. Write the words
+
+Helper: `taste-copywriting`. Backup: "Words" in `references/basics.md`.
+
+Write all the real text before building. The top of the page must say what this is, who it is for and what to do next within 3 seconds.
+
+## Step 4. Build
+
+Helper: `impeccable`, craft floor only. Always read "Build" in `references/basics.md`; it covers beginner problems the helpers don't, such as contact forms that send nowhere.
+
+Default to one self-contained `index.html`, plus an image folder if they gave photos.
+
+## Step 5. Add movement
+
+Read `references/motion.md` for a tested starting pattern. Load a GSAP helper only if the table above calls for one. Build one main animation tied to what the business does, then quiet feedback on buttons and menus. Don't give every section the same fade.
+
+**3D:** only when they ask for it, or when the product is an object people need to turn around or see inside. Show a still picture first and keep the page working without it.
+
+## Step 6. Remove the "AI-made" look
+
+Go through "Sweep" in `references/basics.md` and replace what you find with something from the idea in step 2. Keep anything the person asked for.
+
+If a shell is available, also run `impeccable`'s checker on the finished file: `<impeccable folder>/scripts/impeccable detect --json index.html` (on Windows, `impeccable.cmd`). The first run downloads the checker from its author's GitHub. Fix real problems and ignore findings that go against the brief. If it doesn't run, skip it.
+
+## Step 7. Check it before showing it
+
+Use whatever browser or screenshot tool is available. Look at every picture yourself.
+
+1. Take screenshots at 390 px and 1440 px. For full-page pictures, turn on reduced motion so sections waiting to appear are not blank.
+2. Nothing is cut off, overlapping or scrolling sideways.
+3. Click every button, menu and link. Complete the main action from start to finish.
+4. Watch the main animation once, then check the page with reduced motion.
+5. No errors in the browser console.
+6. Compare every name, price, number and link with what the person gave.
+7. Ask: would this owner be proud to send it to a customer today? If not, fix the weakest part.
+
+Fix what you find and check once more. With no browser tool, read through the code for the same points and say plainly that you couldn't view the page.
+
+## Step 8. Deliver
+
+Give them something they can open now:
+
+- **If you can publish a page here,** publish it and give them the link. Say who can see it. If it is private, say they need to share it.
+- **If a hosting account is already connected,** offer to put it online there and wait for a yes.
+- **Otherwise,** give them the website folder, with the main file named `index.html`, and say: "To put it online free, open app.netlify.com/drop in your browser, sign up, and drag this folder onto the page." Tell them to sign up straight away: a site dropped without an account is locked with a temporary password and removed soon after.
+
+Finish with a short message:
+
+1. The link or file
+2. What you need from them: the list of marked gaps
+3. "Tell me anything you want changed, in your own words."
+
+No technical summary and no list of helpers unless they ask. In expert mode, add one line naming the helpers you used and any that didn't load.
+
+## Step 9. When they ask for changes
+
+Change what they asked for and keep the rest. Turn vague comments into action: "boring" usually means more contrast in size and one bolder moment (`impeccable`, `reference/bolder.md`); "too much" means less movement and fewer colours (`reference/quieter.md`); "not professional" means tidier spacing and calmer type (`reference/layout.md`). Check the changed part on phone and desktop, then deliver again the same way.

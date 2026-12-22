@@ -1,0 +1,13 @@
+{
+  "name": "bannus-frontend",
+  "owner": { "name": "Ahmad Ali Javed", "url": "https://github.com/Ahmad3752" },
+  "metadata": { "description": "Bannu's Frontend: a full website-building team of skills in one install." },
+  "plugins": [
+    {
+      "name": "bannus-frontend",
+      "source": "./",
+      "description": "Describe your business in plain words and get a finished website.",
+      "category": "design"
+    }
+  ]
+}
