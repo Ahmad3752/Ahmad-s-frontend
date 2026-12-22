@@ -1,8 +1,8 @@
-# Bannu's Frontend
+# Ahmad's Frontend
 
 Describe your business in plain words and get a finished website. You don't need to know design or code.
 
-One lead skill, `bannus-frontend`, runs 14 open-source skills in the right order: it asks a few simple questions, chooses the look, writes the words, builds the phone and desktop versions, adds animation, checks the result and hands you the site.
+One lead skill, `ahmads-frontend`, runs 14 open-source skills in the right order: it asks a few simple questions, chooses the look, writes the words, builds the phone and desktop versions, adds animation, checks the result and hands you the site.
 
 ## Add it to Claude
 
@@ -14,20 +14,20 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise).
    ```
    https://github.com/Ahmad3752/Ahmad-s-frontend
    ```
-3. Add **Bannu's Frontend** from the list, then start a new chat.
+3. Add **Ahmad's Frontend** from the list, then start a new chat.
 
 **In Claude Code**, run these two commands instead:
 
 ```
 /plugin marketplace add Ahmad3752/Ahmad-s-frontend
-/plugin install bannus-frontend@bannus-frontend
+/plugin install ahmads-frontend@ahmads-frontend
 ```
 
-**If you used the older version**, remove the old `bannus-frontend` skill first, because both answer to the same phrase.
+**If you added an earlier version**, remove it first, then add this one.
 
 ## Use it
 
-> Use Bannu's frontend skill and make a website for my bakery.
+> Use Ahmad's frontend skill and make a website for my bakery.
 
 It helps to have your phone number, address, opening hours, prices and a few photos ready. Skip anything you don't have, and the site will show a marked space for it.
 
@@ -39,7 +39,7 @@ Want a cartoon that sits in the corner and talks when tapped? Ask for a **cat**,
 
 | Job | Skills |
 |---|---|
-| Lead | `bannus-frontend` |
+| Lead | `ahmads-frontend` |
 | Look | `frontend-design`, `design-taste-frontend`, `ui-ux-pro-max`, `apple-design` |
 | Words | `taste-copywriting` |
 | Build and polish | `impeccable` |

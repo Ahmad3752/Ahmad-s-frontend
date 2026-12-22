@@ -1,9 +1,9 @@
 ---
-name: bannus-frontend
-description: Builds a finished, distinctive website, landing page or app screen from a plain request, by running the bundled design, copy, build and animation skills in the right order. Use when someone says "use Bannu's frontend skill" (also Bannu, Banu, Bannus frontend), or asks to make, build or redesign a website, landing page, online menu, portfolio or app screen, even if they know nothing about design or code.
+name: ahmads-frontend
+description: Builds a finished, distinctive website, landing page or app screen from a plain request, by running the bundled design, copy, build and animation skills in the right order. Use when someone says "use Ahmad's frontend skill" (also Ahmed, Ahmad or Ahmads frontend), or asks to make, build or redesign a website, landing page, online menu, portfolio or app screen, even if they know nothing about design or code.
 ---
 
-# Bannu's frontend
+# Ahmad's frontend
 
 Run the bundled skills as one team and take the person from a rough idea to a finished website. This skill is the boss: it decides the order, which helpers are needed and when the work is done. Assume the person has never built a website.
 
@@ -16,7 +16,7 @@ In easy mode, talk like a helpful shop assistant. Say "phone version", not "resp
 
 ## How to use the helpers
 
-Load a helper with the Skill tool. Its name may carry the plugin's prefix, such as `bannus-frontend:impeccable`. If the Skill tool can't load it, read `../<helper>/SKILL.md` relative to this folder. If that fails too, use this skill's own rules in `references/basics.md` and keep going. Never stop because a helper is missing.
+Load a helper with the Skill tool. Its name may carry the plugin's prefix, such as `ahmads-frontend:impeccable`. If the Skill tool can't load it, read `../<helper>/SKILL.md` relative to this folder. If that fails too, use this skill's own rules in `references/basics.md` and keep going. Never stop because a helper is missing.
 
 **This skill wins over every helper.** In easy mode, ignore any helper instruction to:
 - interview the person, ask for approval, or show a choice of directions or layouts

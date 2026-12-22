@@ -1,6 +1,6 @@
 # Credits
 
-The lead skill, `skills/bannus-frontend`, is by Ahmad Ali Javed (MIT, see `LICENSE`). Every other skill is the work of its own author, shared here under its own licence. The licence file is inside each skill's folder.
+The lead skill, `skills/ahmads-frontend`, is by Ahmad Ali Javed (MIT, see `LICENSE`). Every other skill is the work of its own author, shared here under its own licence. The licence file is inside each skill's folder.
 
 | Skill | Author and source | Licence | Copied from |
 |---|---|---|---|
