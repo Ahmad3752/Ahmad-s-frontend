@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Test page."><link rel="icon" href="data:,"><title>Fine</title>
+<style>body{margin:0;font:18px sans-serif;background:#fff;color:#222}main{padding:24px}.hero{background:linear-gradient(#123,#345);color:#fff;padding:24px}button,a{font:inherit;min-height:44px}.slide{transition:opacity .2s}.off{opacity:0}@keyframes tick{to{transform:translateX(9px)}}.t{animation:tick 1s infinite alternate}</style></head><body><main>
+<div class="hero"><h1>Everything here works</h1><p>White words on a gradient. Open ۹ am to 18:00.</p></div><p class="t" id="clock">moving</p>
+<output>0</output><p>We start at nine in the morning.</p><a href="#top" style="position:absolute;left:-9999px">Skip to the top</a><div style="overflow:hidden;width:200px;white-space:nowrap"><span>One long row of words that </span><span>slides out of its box</span></div><p>Suit stitching is Rs. 4500. Call +92-300-1234567.</p>
+<button popovertarget="pop">Open the note</button><div id="pop" popover><p>Hidden note until opened.</p></div>
+<button onclick="d.showModal()">Open the window</button><dialog id="d"><p>Hidden window until opened.</p><button onclick="d.close()">Close it</button></dialog>
+<details><summary>More</summary><p>Folded text that starts closed.</p></details>
+<button onclick="navigator.clipboard.writeText('x')">Copy the number</button> <button onclick="location.href='tel:+923001234567'">Call now</button>
+<button onclick="setTimeout(() => { late.textContent = 'ready' }, 200)">Slow answer</button><span id="late"></span>
+<button aria-pressed="true" onclick="0">Already chosen</button> <button disabled>Sold out</button>
+<a href="#top">Back to top</a> <a href="./faults.html#opening">The other page</a>
+</main><script>let n = 0; setInterval(() => { clock.textContent = 'moving ' + (++n % 60); }, 50)</script></body></html>

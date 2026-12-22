@@ -13,7 +13,7 @@ section{padding:clamp(72px,12vw,150px) max(20px,6vw);position:relative}
 .hero{min-height:92svh;display:grid;align-content:center;gap:26px;overflow:clip}
 .hero p{max-width:34ch;font-size:1.2rem}
 .shape{position:absolute;z-index:0}.hero>:not(.shape){position:relative;z-index:1}
-.btn{border:0;font:inherit;font-weight:700;background:#e4002b;color:#fff;min-height:56px;padding:0 30px;border-radius:10px;cursor:pointer;justify-self:start}
+.btn{display:inline-grid;place-items:center;text-decoration:none;border:0;font:inherit;font-weight:700;background:#e4002b;color:#fff;min-height:56px;padding:0 30px;border-radius:10px;cursor:pointer;justify-self:start}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .b{background:#2b0f54;color:#ffd23f}.c{background:#00b2a9;color:#04211f}
 .big{font-size:clamp(1.6rem,3.8vw,3rem);line-height:1.25;max-width:22ch;font-weight:700}
@@ -33,17 +33,26 @@ section{padding:clamp(72px,12vw,150px) max(20px,6vw);position:relative}
 /* ===== END styles ===== */
 .track-run>*{background:#fff;color:#2b0f54;border-radius:14px;padding:34px;min-height:240px;display:grid;align-content:end}
 </style>
+<!-- ===== COPY FROM HERE: hides the opening before it is drawn, for 2.5 seconds at most ===== -->
+<style>.wait-hero [data-hero]{visibility:hidden}</style>
+<script>
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  document.documentElement.classList.add("wait-hero");
+  setTimeout(() => document.documentElement.classList.remove("wait-hero"), 2500);
+}
+</script>
+<!-- ===== END head part ===== -->
 </head>
 <body>
 <section class="hero">
   <svg class="shape" data-move="float" data-depth="0.5" data-mouse="30" style="right:4%;top:12%;width:min(38vw,420px)" viewBox="0 0 100 100" aria-hidden="true"><path data-spin d="M50 2l11 22 24-7-7 24 22 9-22 11 7 24-24-7-11 22-11-22-24 7 7-24L0 50l22-9-7-24 24 7z" fill="#e4002b"/></svg>
   <svg class="shape" data-move="float" data-depth="-0.35" data-mouse="-18" style="right:26%;bottom:6%;width:min(20vw,190px)" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#00b2a9"/></svg>
-  <h1 data-move="title" style="max-width:9ch">Everything here moves</h1>
-  <p data-move="rise">Scroll down to see each effect. Copy the ones that suit the site.</p>
-  <button class="btn" type="button" data-magnet data-burst>Tap for a burst</button>
+  <h1 data-hero data-move="title" style="max-width:9ch">Everything here moves</h1>
+  <p data-hero data-move="rise">Scroll down to see each effect. Copy the ones that suit the site.</p>
+  <a class="btn" href="#effects" data-magnet data-burst>See the effects</a>
 </section>
 <div class="belt b" data-move="belt" data-speed="70"><div class="belt-view"><div class="belt-run"><span>A moving belt</span><span>Real words from the business</span><span>Never fake reviews</span><span>It has a pause button</span></div></div></div>
-<section class="b"><p class="big" data-move="words">These words light up as you scroll, so a short story is read at the visitor’s own speed.</p></section>
+<section class="b" id="effects"><p class="big" data-move="words">These words light up as you scroll, so a short story is read at the visitor’s own speed.</p></section>
 <section class="c"><h2 data-move="title">A row that slides sideways</h2>
   <div class="track" data-move="track" style="margin-top:36px"><div class="track-run"><div><h3>First step</h3><p>On a computer this row slides.</p></div><div><h3>Second step</h3><p>On a phone the boxes stack.</p></div><div><h3>Third step</h3><p>Scrolling stays normal.</p></div><div><h3>Last step</h3><p>Then the page carries on.</p></div></div></div>
 </section>
@@ -61,10 +70,15 @@ section{padding:clamp(72px,12vw,150px) max(20px,6vw);position:relative}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
 <script>
 (() => {
-  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;   // page stays complete without them
+  const root = document.documentElement;
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return root.classList.remove("wait-hero");   // page stays complete without them
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.defaults({ lazy: false });   // stops a one-frame flash before each effect starts
   const all = (s, r = document) => [...r.querySelectorAll(s)];
-  const once = (el, start = "top 86%") => ({ trigger: el, start, once: true });
+  /* clamp: also works at the very bottom of the page. Things already on the first screen play at once,
+     because a trigger at the very top would wait until the visitor scrolls. */
+  const once = (el, start = "top 86%") => scrollY < 5 && el.getBoundingClientRect().top <= innerHeight * parseFloat(start.split(" ")[1]) / 100
+    ? undefined : { trigger: el, start: `clamp(${start})`, once: true };
 
   /* one entry per effect: data-move="name" */
   const FX = {
@@ -76,9 +90,9 @@ section{padding:clamp(72px,12vw,150px) max(20px,6vw);position:relative}
       tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }).from(el.firstElementChild, { scale: 1.3 }, 0); },
     float: el => { gsap.to(el, { yPercent: 100 * (+el.dataset.depth || .3), ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top top", end: "bottom top", scrub: .6 } }); },
     words: el => { const s = SplitText.create(el, { type: "words" });
-      gsap.from(s.words, { opacity: .3, stagger: .1, ease: "none", scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 45%", scrub: .4 } }); return () => s.revert(); },
+      gsap.from(s.words, { opacity: .3, stagger: .1, ease: "none", scrollTrigger: { trigger: el, start: "top 78%", end: "clamp(bottom 45%)", scrub: .4 } }); return () => s.revert(); },
     draw: el => { el.setAttribute("pathLength", 1);
-      gsap.fromTo(el, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: el.closest("svg"), start: "top 85%", end: "bottom 45%", scrub: .5 } });
+      gsap.fromTo(el, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: el.closest("svg"), start: "top 85%", end: "clamp(bottom 45%)", scrub: .5 } });
       return () => el.removeAttribute("pathLength"); },
     count: el => { const end = +el.textContent.replace(/[^\d.]/g, ""), shown = el.textContent, n = { v: 0 };
       el.style.fontVariantNumeric = "tabular-nums";
@@ -104,7 +118,9 @@ section{padding:clamp(72px,12vw,150px) max(20px,6vw);position:relative}
       const c = ctx.conditions; if (!c.ok) return;
       const undo = [], stop = new AbortController(), on = (t, e, f) => t.addEventListener(e, f, { signal: stop.signal, passive: true });
 
-      all("[data-move]").forEach(el => { const u = FX[el.dataset.move]?.(el, c); if (u) undo.push(u); });   // page order, so pinning measures correctly
+      const waiting = root.classList.contains("wait-hero"); root.classList.remove("wait-hero");
+      all("[data-move]").forEach(el => { if (el.matches("[data-hero]") && !waiting) return;   // already on screen, so don't hide it again
+        const u = FX[el.dataset.move]?.(el, c); if (u) undo.push(u); });   // page order, so pinning measures correctly
       all("[data-spin]").forEach(el => gsap.to(el, { rotation: 180, transformOrigin: "50% 50%", ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 1 } }));
 
       if (c.mouse) {

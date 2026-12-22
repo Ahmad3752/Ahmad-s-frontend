@@ -1,11 +1,11 @@
 {
   "name": "ahmads-frontend",
   "displayName": "Ahmad's Frontend",
-  "version": "2.1.1",
-  "description": "Describe your business in plain words and get a finished website. One lead skill runs 14 open-source design, copy, build and animation skills in the right order.",
+  "version": "3.0.0",
+  "description": "A frontend harness for websites. One lead skill builds, redesigns, reviews or fixes a site by running 13 open-source design, copy, build and animation skills on one shared plan, then checks the result in a real browser.",
   "author": { "name": "Ahmad Ali Javed", "url": "https://github.com/Ahmad3752" },
   "homepage": "https://github.com/Ahmad3752/Ahmad-s-frontend",
   "repository": "https://github.com/Ahmad3752/Ahmad-s-frontend",
   "license": "MIT AND Apache-2.0",
-  "keywords": ["frontend", "website", "design", "landing-page", "gsap", "ui"]
+  "keywords": ["frontend", "website", "harness", "design", "landing-page", "gsap", "ui"]
 }

@@ -81,23 +81,27 @@ function addMascot({ who, name, lines, side = "right" }) {
   document.body.append(box);
 
   const store = v => { try { if (v === undefined) return localStorage.getItem("mascot-off"); v ? localStorage.setItem("mascot-off", "1") : localStorage.removeItem("mascot-off"); } catch { return null; } };
-  let next = 0, timer;
+  let next = 0, timer, asked = false;
   const hush = () => box.removeAttribute("data-talk");
   const talk = () => { say.textContent = lines[next++ % lines.length]; box.dataset.talk = ""; clearTimeout(timer); timer = setTimeout(hush, 4000); };
-  body.onclick = () => { talk(); box.removeAttribute("data-hop"); void box.offsetWidth; box.dataset.hop = ""; setTimeout(() => box.removeAttribute("data-hop"), 520); };
+  body.onclick = () => { asked = true; talk(); box.removeAttribute("data-hop"); void box.offsetWidth; box.dataset.hop = ""; setTimeout(() => box.removeAttribute("data-hop"), 520); };
   const off = (v, move) => { box.toggleAttribute("data-off", v); store(v); hush(); if (move) (v ? show : body).focus({ preventScroll: true }); tuck(); };
   hide.onclick = () => off(true, true); show.onclick = () => off(false, true);
 
+  const controls = "a[href],button,input,textarea,select,summary,[role=button]";
+  const over = (a, what) => [...document.querySelectorAll(what)].some(e => {
+    if (box.contains(e)) return false;
+    const q = e.getBoundingClientRect();
+    return q.width && q.height && q.left < a.right && q.right > a.left && q.top < a.bottom && q.bottom > a.top;
+  });
+  /* it only speaks by itself where the bubble covers no button and no words */
+  const bubbleCovers = () => over(say.getBoundingClientRect(), controls + ",h1,h2,h3,p,li");
   /* slip out of the way when it would cover something people need to press, or while they type */
   function tuck() {
     const w = body.offsetWidth, h = body.offsetHeight, r = box.getBoundingClientRect();
-    const a = { l: r.left - 12, r: r.left + w + 12, b: innerHeight, t: innerHeight - h - 12 };
+    if (box.hasAttribute("data-talk") && !asked && bubbleCovers()) hush();
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
-    const covers = !box.hasAttribute("data-off") && [...document.querySelectorAll("a[href],button,input,textarea,select,summary,[role=button]")].some(e => {
-      if (box.contains(e)) return false;
-      const q = e.getBoundingClientRect();
-      return q.width && q.height && q.left < a.r && q.right > a.l && q.top < a.b && q.bottom > a.t;
-    });
+    const covers = !box.hasAttribute("data-off") && over({ left: r.left - 12, right: r.left + w + 12, bottom: innerHeight, top: innerHeight - h - 12 }, controls);
     box.toggleAttribute("data-tucked", typing || covers);
   }
   let wait; const later = () => { clearTimeout(wait); wait = setTimeout(tuck, 90); };
@@ -110,7 +114,7 @@ function addMascot({ who, name, lines, side = "right" }) {
     p.setAttribute("transform", `translate(${(x / d * k).toFixed(1)} ${(y / d * k).toFixed(1)})`);
   }, { passive: true });
 
-  if (store()) box.dataset.off = ""; else setTimeout(() => { if (!box.hasAttribute("data-tucked") && !next) talk(); }, 2500);
+  if (store()) box.dataset.off = ""; else setTimeout(() => { if (box.hasAttribute("data-tucked") || next) return; say.textContent = lines[0]; if (!bubbleCovers()) talk(); }, 2500);
   tuck();
 }
 </script>
