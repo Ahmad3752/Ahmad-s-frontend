@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum motion starter</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.55 "Trebuchet MS",system-ui,sans-serif;background:#ffd23f;color:#2b0f54;overflow-x:clip}
+h1,h2{line-height:1;font-size:clamp(2.6rem,8vw,6.5rem);letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,5vw,4rem)}
+section{padding:clamp(72px,12vw,150px) max(20px,6vw);position:relative}
+.hero{min-height:92svh;display:grid;align-content:center;gap:26px;overflow:clip}
+.hero p{max-width:34ch;font-size:1.2rem}
+.shape{position:absolute;z-index:0}.hero>:not(.shape){position:relative;z-index:1}
+.btn{border:0;font:inherit;font-weight:700;background:#e4002b;color:#fff;min-height:56px;padding:0 30px;border-radius:10px;cursor:pointer;justify-self:start}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.b{background:#2b0f54;color:#ffd23f}.c{background:#00b2a9;color:#04211f}
+.big{font-size:clamp(1.6rem,3.8vw,3rem);line-height:1.25;max-width:22ch;font-weight:700}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.list>*{padding:26px;border:3px solid currentColor;border-radius:12px}
+.pic{height:min(60vw,420px);border-radius:14px;overflow:clip;margin-top:36px}.pic svg{width:100%;height:100%;display:block}
+/* ===== COPY FROM HERE: styles the kit needs ===== */
+.belt{display:flex;align-items:center;gap:14px;padding:18px 0;overflow:clip}
+.belt-view{flex:1;min-width:0;overflow:clip}
+.belt-run{display:flex;width:max-content}
+.belt-run>*{flex:none;padding-right:48px;font-weight:700;font-size:1.4rem;white-space:nowrap}
+.belt-stop{flex:none;width:44px;height:44px;margin-right:14px;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.track{overflow:clip}
+.track-run{display:grid;gap:18px}
+@media (min-width:800px){.track-run.is-wide{display:flex;width:max-content;gap:32px}.track-run.is-wide>*{width:min(46vw,560px);flex:none}}
+.bit{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:3px;pointer-events:none;z-index:60}
+/* ===== END styles ===== */
+.track-run>*{background:#fff;color:#2b0f54;border-radius:14px;padding:34px;min-height:240px;display:grid;align-content:end}
+</style>
+</head>
+<body>
+<section class="hero">
+  <svg class="shape" data-move="float" data-depth="0.5" data-mouse="30" style="right:4%;top:12%;width:min(38vw,420px)" viewBox="0 0 100 100" aria-hidden="true"><path data-spin d="M50 2l11 22 24-7-7 24 22 9-22 11 7 24-24-7-11 22-11-22-24 7 7-24L0 50l22-9-7-24 24 7z" fill="#e4002b"/></svg>
+  <svg class="shape" data-move="float" data-depth="-0.35" data-mouse="-18" style="right:26%;bottom:6%;width:min(20vw,190px)" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#00b2a9"/></svg>
+  <h1 data-move="title" style="max-width:9ch">Everything here moves</h1>
+  <p data-move="rise">Scroll down to see each effect. Copy the ones that suit the site.</p>
+  <button class="btn" type="button" data-magnet data-burst>Tap for a burst</button>
+</section>
+<div class="belt b" data-move="belt" data-speed="70"><div class="belt-view"><div class="belt-run"><span>A moving belt</span><span>Real words from the business</span><span>Never fake reviews</span><span>It has a pause button</span></div></div></div>
+<section class="b"><p class="big" data-move="words">These words light up as you scroll, so a short story is read at the visitor’s own speed.</p></section>
+<section class="c"><h2 data-move="title">A row that slides sideways</h2>
+  <div class="track" data-move="track" style="margin-top:36px"><div class="track-run"><div><h3>First step</h3><p>On a computer this row slides.</p></div><div><h3>Second step</h3><p>On a phone the boxes stack.</p></div><div><h3>Third step</h3><p>Scrolling stays normal.</p></div><div><h3>Last step</h3><p>Then the page carries on.</p></div></div></div>
+</section>
+<section><h2 data-move="title">A line that draws itself</h2>
+  <svg viewBox="0 0 800 220" style="width:100%;margin-top:30px" aria-hidden="true"><path data-move="draw" d="M10 180C120 20 200 20 260 110s120 100 190 0 140-90 190-10 90 70 140-20" fill="none" stroke="#e4002b" stroke-width="12" stroke-linecap="round"/></svg>
+  <div class="list" data-move="pop"><div data-tilt><h3>Pops in</h3><p>One after another.</p></div><div data-tilt><h3>Tilts</h3><p>Follows the mouse.</p></div><div data-tilt><h3>Counts</h3><p><b data-move="count">1250</b>, for real numbers only.</p></div></div>
+</section>
+<section class="b"><h2 data-move="title">A picture that wipes open</h2>
+  <div class="pic" data-move="wipe"><svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="420" fill="#00b2a9"/><circle cx="590" cy="150" r="90" fill="#ffd23f"/><path d="M0 420V290l170-130 150 130 130-90 350 190v30z" fill="#e4002b"/></svg></div>
+</section>
+
+<!-- ===== COPY FROM HERE: libraries and script ===== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script>
+(() => {
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;   // page stays complete without them
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const once = (el, start = "top 86%") => ({ trigger: el, start, once: true });
+
+  /* one entry per effect: data-move="name" */
+  const FX = {
+    title: el => { const s = SplitText.create(el, { type: "words", mask: "words" });
+      gsap.from(s.words, { yPercent: 110, rotation: 5, duration: .8, stagger: .07, ease: "power4.out", scrollTrigger: once(el), onComplete: () => s.revert() }); return () => s.revert(); },
+    rise: el => { gsap.from(el, { y: 50, autoAlpha: 0, duration: .8, delay: .25, ease: "power3.out", scrollTrigger: once(el) }); },
+    pop: el => { gsap.from(el.children, { scale: .6, y: 60, rotation: i => (i % 2 ? 6 : -6), autoAlpha: 0, duration: .7, stagger: .1, ease: "back.out(1.6)", scrollTrigger: once(el, "top 80%") }); },
+    wipe: el => { const tl = gsap.timeline({ defaults: { duration: 1.1, ease: "power3.inOut" }, scrollTrigger: once(el, "top 75%") });
+      tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }).from(el.firstElementChild, { scale: 1.3 }, 0); },
+    float: el => { gsap.to(el, { yPercent: 100 * (+el.dataset.depth || .3), ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top top", end: "bottom top", scrub: .6 } }); },
+    words: el => { const s = SplitText.create(el, { type: "words" });
+      gsap.from(s.words, { opacity: .3, stagger: .1, ease: "none", scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 45%", scrub: .4 } }); return () => s.revert(); },
+    draw: el => { el.setAttribute("pathLength", 1);
+      gsap.fromTo(el, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: el.closest("svg"), start: "top 85%", end: "bottom 45%", scrub: .5 } });
+      return () => el.removeAttribute("pathLength"); },
+    count: el => { const end = +el.textContent.replace(/[^\d.]/g, ""), shown = el.textContent, n = { v: 0 };
+      el.style.fontVariantNumeric = "tabular-nums";
+      gsap.to(n, { v: end, duration: 1.4, ease: "power2.out", scrollTrigger: once(el, "top 92%"), onUpdate: () => { el.textContent = Math.round(n.v).toLocaleString(); }, onComplete: () => { el.textContent = shown; } });
+      return () => { el.textContent = shown; }; },
+    track: (el, c) => { if (!c.wide) return; const run = el.firstElementChild; run.classList.add("is-wide");
+      const far = () => Math.max(0, run.scrollWidth - el.clientWidth);
+      gsap.to(run, { x: () => -far(), ease: "none", scrollTrigger: { trigger: el, start: "center center", end: () => "+=" + far(), pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1 } });
+      return () => run.classList.remove("is-wide"); },
+    belt: el => { const run = el.querySelector(".belt-run"), kids = [...run.children], w = run.scrollWidth, copies = Math.ceil(innerWidth / w) + 1;
+      for (let i = 0; i < copies; i++) kids.forEach(k => { const d = k.cloneNode(true); d.setAttribute("aria-hidden", "true"); d.dataset.copy = ""; run.append(d); });
+      const go = gsap.to(run, { x: -w, duration: w / (+el.dataset.speed || 60), ease: "none", repeat: -1, paused: true });
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "belt-stop"; el.append(btn);
+      let stopped = false, seen = false;
+      const sync = () => { stopped || !seen ? go.pause() : go.play(); btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="${stopped ? "M3 1l9 6-9 6z" : "M2 1h4v12H2zM8 1h4v12H8z"}" fill="currentColor"/></svg>`; btn.setAttribute("aria-label", stopped ? "Play the moving text" : "Pause the moving text"); };
+      btn.onclick = () => { stopped = !stopped; sync(); };
+      ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onToggle: s => { seen = s.isActive; sync(); } }); sync();
+      return () => { btn.remove(); all("[data-copy]", run).forEach(d => d.remove()); }; }
+  };
+
+  function start() {
+    gsap.matchMedia().add({ ok: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 800px)", mouse: "(hover: hover) and (pointer: fine)" }, ctx => {
+      const c = ctx.conditions; if (!c.ok) return;
+      const undo = [], stop = new AbortController(), on = (t, e, f) => t.addEventListener(e, f, { signal: stop.signal, passive: true });
+
+      all("[data-move]").forEach(el => { const u = FX[el.dataset.move]?.(el, c); if (u) undo.push(u); });   // page order, so pinning measures correctly
+      all("[data-spin]").forEach(el => gsap.to(el, { rotation: 180, transformOrigin: "50% 50%", ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 1 } }));
+
+      if (c.mouse) {
+        const layers = all("[data-mouse]").map(el => ({ x: gsap.quickTo(el, "x", { duration: .8, ease: "power3" }), k: +el.dataset.mouse }));
+        if (layers.length) on(window, "pointermove", e => layers.forEach(l => l.x((e.clientX / innerWidth - .5) * l.k)));
+        all("[data-magnet]").forEach(el => { const x = gsap.quickTo(el, "x", { duration: .4, ease: "power3" }), y = gsap.quickTo(el, "y", { duration: .4, ease: "power3" });
+          on(el, "pointermove", e => { const r = el.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .18); y((e.clientY - r.top - r.height / 2) * .25); });
+          on(el, "pointerleave", () => { x(0); y(0); }); });
+        all("[data-tilt]").forEach(el => { const inner = document.createElement("div"); inner.append(...el.childNodes); el.append(inner); gsap.set(el, { perspective: 700 });
+          const rx = gsap.quickTo(inner, "rotationX", { duration: .4 }), ry = gsap.quickTo(inner, "rotationY", { duration: .4 });
+          on(el, "pointermove", e => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 22); rx(((e.clientY - r.top) / r.height - .5) * -22); });
+          on(el, "pointerleave", () => { rx(0); ry(0); }); undo.push(() => inner.replaceWith(...inner.childNodes)); });
+      }
+      all("[data-burst]").forEach(el => on(el, "click", () => { const r = el.getBoundingClientRect(), ink = ["#e4002b", "#00b2a9", "#2b0f54", "#ffffff"];   // use the site's colours
+        for (let i = 0; i < 22; i++) { const b = document.createElement("i"); b.className = "bit"; b.style.background = ink[i % ink.length]; document.body.append(b);
+          const a = Math.random() * 6.28, d = 70 + Math.random() * 130;
+          gsap.timeline({ onComplete: () => b.remove() }).set(b, { x: r.left + r.width / 2, y: r.top + r.height / 2 })
+            .to(b, { x: "+=" + Math.cos(a) * d, y: "+=" + (Math.sin(a) * d - 60), rotation: 260, duration: .45, ease: "power3.out" }).to(b, { y: "+=150", opacity: 0, duration: .6, ease: "power2.in" }); } }));
+      return () => { stop.abort(); undo.forEach(f => f()); all(".bit").forEach(b => b.remove()); };
+    });
+    addEventListener("load", () => ScrollTrigger.refresh());
+  }
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 800))]).then(start);
+})();
+</script>
+<!-- ===== END ===== -->
+</body>
+</html>

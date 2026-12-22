@@ -44,18 +44,19 @@ A simple business site normally needs the first three, plus one or two others at
 
 ## Step 1. Ask once
 
-Read their message and skip whatever it already answers. Put the rest in ONE message of at most 6 questions:
+Read their message and skip whatever it already answers. Put the rest in ONE message of at most 7 questions:
 
 1. What is the business or project, and what is it called?
 2. Who is it for, and where are they?
 3. What should a visitor do: call, message, book, buy, sign up?
 4. What real details should be on it: contact, address, hours, services, prices, links?
 5. Any photos, logo, or a website you like the look of?
-6. Want a small cartoon on the page that talks when tapped? A cat, a chai cup, a parrot, a robot, your own product with a face, or none.
+6. How much animation: **a little** (few and quick), **medium**, or **maximum** (lots, all over the page)?
+7. Want a small cartoon on the page that talks when tapped? A cat, a chai cup, a parrot, a robot, your own product with a face, or none.
 
 End with: "Skip anything you don't have and I'll leave a marked space for it."
 
-If they don't answer the cartoon question, leave it out.
+No answer about animation means medium. No answer about the cartoon means none.
 
 If they say "just make it", or the message already names the business and what it does, start building. If they gave a link to an existing site, open it and reuse its real content.
 
@@ -83,7 +84,9 @@ Default to one self-contained `index.html`, plus an image folder if they gave ph
 
 ## Step 5. Add movement
 
-Read `references/motion.md` for a tested starting pattern. Load a GSAP helper only if the table above calls for one. Build one main animation tied to what the business does, then quiet feedback on buttons and menus. Don't give every section the same fade.
+Read `references/motion.md` and build the level they chose: **a little**, **medium** or **maximum**. Their choice wins over any helper or rule that asks for less or more movement. If they said maximum, or words like "lots of animation", "max" or "crazy", start from the tested kit in `assets/motion-max.html` and put movement in every section. Don't quietly tone it down.
+
+At every level, tie one main animation to what the business does, and don't give every section the same fade.
 
 **Mascot:** if they said yes to a cartoon, or ask for a character or pet, follow `references/mascot.md`. It has five tested characters ready to use.
 
@@ -102,7 +105,7 @@ Use whatever browser or screenshot tool is available. Look at every picture your
 1. Take screenshots at 390 px and 1440 px. For full-page pictures, turn on reduced motion so sections waiting to appear are not blank.
 2. Nothing is cut off, overlapping or scrolling sideways.
 3. Click every button, menu and link. Complete the main action from start to finish.
-4. Watch the main animation once, then check the page with reduced motion.
+4. Watch the animations while scrolling slowly, then fast, down and back up. Check they match the level the person chose, and that nothing stays hidden. Then check the page with reduced motion.
 5. No errors in the browser console.
 6. Compare every name, price, number and link with what the person gave.
 7. Ask: would this owner be proud to send it to a customer today? If not, fix the weakest part.
@@ -127,4 +130,4 @@ No technical summary and no list of helpers unless they ask. In expert mode, add
 
 ## Step 9. When they ask for changes
 
-Change what they asked for and keep the rest. Turn vague comments into action: "boring" usually means more contrast in size and one bolder moment (`impeccable`, `reference/bolder.md`); "too much" means less movement and fewer colours (`reference/quieter.md`); "not professional" means tidier spacing and calmer type (`reference/layout.md`). Check the changed part on phone and desktop, then deliver again the same way.
+Change what they asked for and keep the rest. Turn vague comments into action: "boring" usually means more contrast in size and one bolder moment (`impeccable`, `reference/bolder.md`); "too much" means less movement and fewer colours (`reference/quieter.md`); "more animation" or "less animation" means moving one level up or down in `references/motion.md`; "not professional" means tidier spacing and calmer type (`reference/layout.md`). Check the changed part on phone and desktop, then deliver again the same way.
