@@ -18,7 +18,7 @@ This skill is a harness. It picks the right helpers, gives them one shared plan,
 
 If it could be two jobs, take the smaller one and offer the other at the end.
 
-**Easy mode (default).** Ask once, then make every design and technical choice. Don't stop until the site is ready.
+**Easy mode (default).** Ask once and wait for the reply, then make every design and technical choice. Don't stop until the site is ready.
 **Expert mode.** Use it when they say "show me options" or "expert mode", or name a framework, font or design system. Offer 2 directions in words (or 2 to 3 working samples if they want to see them), wait for their pick, then build with the technology they named.
 
 In easy mode, talk like a helpful shop assistant. Say "phone version", not "responsive breakpoint". Never ask about HTML, React, hosting, fonts or colour codes, and never ask them to install anything or open a terminal. Reply in their language.
@@ -72,7 +72,15 @@ A simple business site needs the first three plus **at most two** more, even if 
 
 ## Step 1. Ask once
 
-Read their message and skip whatever it already answers. Put the rest in ONE message of at most 7 questions:
+**Always ask before a build or redesign, then wait for the reply.** A long message, a document or a link is not a reason to skip the questions. Neither is "just build it", "make it" or "I just want you to build it": that asks for a site, not for silence.
+
+First read everything they gave: the message, every document and picture, and any existing site. Then send ONE message of at most 7 questions, starting with one line on what you understood.
+
+- **Don't ask what they already answered.** Use the space for what their own material leaves open: two prices for the same thing, a missing contact, private details that visitors shouldn't see, a plan that may not be final, or what an unclear word such as "app" should let people do.
+- **Give your suggestion with each question,** so they can answer with a few words or just say "go". For example: "Your report gives two jacket prices, 2,400 and 2,800 to 3,000. Which should customers see? I'd show the second."
+- **Always include questions 6 and 7** unless they already chose, because the animation and the cartoon are theirs to pick.
+
+Choose from this list and add your own:
 
 1. What is the business or project, and what is it called?
 2. Who is it for, and where are they?
@@ -84,9 +92,9 @@ Read their message and skip whatever it already answers. Put the rest in ONE mes
 
 End with: "Skip anything you don't have and I'll leave a marked space for it."
 
-No answer about animation means medium. No answer about the cartoon means none.
+If they say "go" or skip a question, use your suggestion. No answer about animation means medium. No answer about the cartoon means none. A suggestion is never a fact: a missing price, contact or address still becomes a marked gap.
 
-For a build or redesign, always send this message before starting, even when they already named the business, because the animation and cartoon choices are theirs. Skip it only if they say "just make it" or "don't ask", or if they already gave the name, the main action, the animation level and the cartoon choice. Anything else missing becomes a marked gap. Ask once: after their reply, build with what you have.
+Skip the questions only if they clearly refuse them, such as "don't ask me anything" or "no questions". Ask once: after their reply, build with what you have.
 
 If they gave a link to an existing site, open it and reuse its real content.
 
