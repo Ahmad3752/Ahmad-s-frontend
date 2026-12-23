@@ -1,6 +1,6 @@
 # Credits
 
-The lead skill, `skills/ahmads-frontend`, is by Ahmad Ali Javed (MIT, see `LICENSE`). Every other skill is the work of its own author, shared here under its own licence. The licence file is inside each skill's folder.
+The lead skill, `skills/frontcrew`, is by Ahmad Ali Javed (MIT, see `LICENSE`). Every other skill is the work of its own author, shared here under its own licence. The licence file is inside each skill's folder.
 
 | Skill | Author and source | Licence | Copied from |
 |---|---|---|---|
@@ -13,6 +13,6 @@ The lead skill, `skills/ahmads-frontend`, is by Ahmad Ali Javed (MIT, see `LICEN
 
 The skill files are unchanged. Licence files were added to folders that didn't have one. `impeccable`'s automatic hooks and side agents are left out on purpose, so nothing runs in the background.
 
-The lead skill's checker, `skills/ahmads-frontend/scripts/check.mjs`, runs the browser check that comes with `design-taste-frontend` and adds its own.
+The lead skill's checker, `skills/frontcrew/scripts/check.mjs`, runs the browser check that comes with `design-taste-frontend` and adds its own.
 
 This plugin is not made or endorsed by Anthropic, GreenSock or the other authors.

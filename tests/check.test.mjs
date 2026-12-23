@@ -7,11 +7,11 @@ import os from 'node:os';
 import path from 'node:path';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { claims, filler, gaps, linkProblem, readNotes, unpinned, unproven } from '../skills/ahmads-frontend/scripts/text.mjs';
+import { claims, filler, gaps, linkProblem, readNotes, unpinned, unproven } from '../skills/frontcrew/scripts/text.mjs';
 
 const tests = path.dirname(fileURLToPath(import.meta.url));
-const skill = path.join(tests, '../skills/ahmads-frontend');
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ahmads-frontend-test-'));
+const skill = path.join(tests, '../skills/frontcrew');
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'frontcrew-test-'));
 after(() => fs.rmSync(work, { recursive: true, force: true }));
 
 const copy = name => { const to = path.join(work, name + Math.random().toString(36).slice(2, 7)); fs.cpSync(path.join(tests, 'fixtures', name), to, { recursive: true }); return to; };
@@ -144,14 +144,14 @@ test('notes, gaps, filler, links and versions', () => {
 test('everything the plugin names is there', () => {
   const root = path.join(tests, '..'), skills = fs.readdirSync(path.join(root, 'skills'));
   const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-  const lead = read('skills/ahmads-frontend/SKILL.md');
+  const lead = read('skills/frontcrew/SKILL.md');
   const table = lead.slice(lead.indexOf('| Job | Helper | When |'), lead.indexOf('A simple business site'));
   const helpers = [...table.matchAll(/^\|[^|]+\|([^|]+)\|/gm)].flatMap(m => [...m[1].matchAll(/`([\w-]+)`/g)].map(x => x[1]));
-  assert.deepEqual([...new Set([...helpers, 'ahmads-frontend'])].sort(), skills.sort(), 'the lead skill knows every helper');
-  for (const s of skills) if (s !== 'ahmads-frontend') assert.ok(read('CREDITS.md').includes('`' + s + '`'), s + ' has no credit');
+  assert.deepEqual([...new Set([...helpers, 'frontcrew'])].sort(), skills.sort(), 'the lead skill knows every helper');
+  for (const s of skills) if (s !== 'frontcrew') assert.ok(read('CREDITS.md').includes('`' + s + '`'), s + ' has no credit');
   for (const file of ['SKILL.md', 'references/jobs.md', 'references/motion.md', 'references/mascot.md', 'references/basics.md'])
-    for (const [, name] of read('skills/ahmads-frontend/' + file).matchAll(/`((?:references|assets|scripts)\/[\w.-]+)`/g)) assert.ok(fs.existsSync(path.join(skill, name)), file + ' names ' + name);
-  for (const [, name] of (lead + read('skills/ahmads-frontend/references/jobs.md')).matchAll(/`(reference\/[\w.-]+)`/g)) assert.ok(fs.existsSync(path.join(root, 'skills/impeccable', name)), name);
+    for (const [, name] of read('skills/frontcrew/' + file).matchAll(/`((?:references|assets|scripts)\/[\w.-]+)`/g)) assert.ok(fs.existsSync(path.join(skill, name)), file + ' names ' + name);
+  for (const [, name] of (lead + read('skills/frontcrew/references/jobs.md')).matchAll(/`(reference\/[\w.-]+)`/g)) assert.ok(fs.existsSync(path.join(root, 'skills/impeccable', name)), name);
   const plugin = JSON.parse(read('.claude-plugin/plugin.json')), market = JSON.parse(read('.claude-plugin/marketplace.json'));
   assert.equal(plugin.name, market.plugins[0].name);
   assert.ok(plugin.description.includes(' ' + (skills.length - 1) + ' '), 'the number of skills in the description');

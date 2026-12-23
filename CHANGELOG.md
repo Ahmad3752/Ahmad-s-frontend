@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.0 (2026-12-23)
+
+The plugin is now called **FrontCrew**. It was Ahmad's Frontend.
+
+- **Changed:** the plugin, its marketplace entry and the lead skill are now named `frontcrew`. If you added an earlier version, remove it and add this one.
+- The old phrase, "use Ahmad's frontend skill", still works.
+
 ## 3.0.0 (2026-12-22)
 
 The plugin is now a harness for websites, not only a site builder.

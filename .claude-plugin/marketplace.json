@@ -1,10 +1,10 @@
 {
-  "name": "ahmads-frontend",
+  "name": "frontcrew",
   "owner": { "name": "Ahmad Ali Javed", "url": "https://github.com/Ahmad3752" },
-  "metadata": { "description": "Ahmad's Frontend: a harness that runs the important frontend skills as one team." },
+  "metadata": { "description": "FrontCrew: a harness that runs the important frontend skills as one team." },
   "plugins": [
     {
-      "name": "ahmads-frontend",
+      "name": "frontcrew",
       "source": "./",
       "description": "Build, redesign, review or fix a website. Runs 13 frontend skills on one plan and checks the result in a real browser.",
       "category": "design"

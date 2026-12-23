@@ -1,9 +1,9 @@
 ---
-name: ahmads-frontend
-description: Start here for any whole website job. A harness that runs the bundled design, copy, build and animation skills in the right order, keeps them on one plan, and checks the result in a real browser before handing it over. Four jobs - build a new site, redesign an old one, review one, or fix one. Use when someone says "use Ahmad's frontend skill" (also Ahmed, Ahmad or Ahmads frontend), or asks to make, build, redesign, improve, review, check or fix a website, landing page, online menu, portfolio, web app screen or dashboard, even if they know nothing about design or code. It calls the other skills itself.
+name: frontcrew
+description: Start here for any whole website job. A harness that runs the bundled design, copy, build and animation skills in the right order, keeps them on one plan, and checks the result in a real browser before handing it over. Four jobs - build a new site, redesign an old one, review one, or fix one. Use when someone says "use FrontCrew" (also Front Crew, or its old name, Ahmad's frontend), or asks to make, build, redesign, improve, review, check or fix a website, landing page, online menu, portfolio, web app screen or dashboard, even if they know nothing about design or code. It calls the other skills itself.
 ---
 
-# Ahmad's frontend
+# FrontCrew
 
 This skill is a harness. It picks the right helpers, gives them one shared plan, checks what they made and decides when the work is done. Assume the person has never built a website.
 
@@ -44,7 +44,7 @@ In a project that already exists, leave its folders alone and put `.harness/` at
 
 ## 3. Call the helpers
 
-Load a helper with the Skill tool. Its name may carry the plugin's prefix, such as `ahmads-frontend:impeccable`. If the Skill tool can't load it, read `../<helper>/SKILL.md` relative to this folder. If that fails too, use this skill's own rules in `references/basics.md` and keep going. Never stop because a helper is missing.
+Load a helper with the Skill tool. Its name may carry the plugin's prefix, such as `frontcrew:impeccable`. If the Skill tool can't load it, read `../<helper>/SKILL.md` relative to this folder. If that fails too, use this skill's own rules in `references/basics.md` and keep going. Never stop because a helper is missing.
 
 **This skill wins over every helper.** In easy mode, ignore any helper instruction to:
 - interview the person, ask for approval, or show a choice of directions or layouts

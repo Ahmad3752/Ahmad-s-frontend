@@ -1,7 +1,7 @@
 {
-  "name": "ahmads-frontend",
-  "displayName": "Ahmad's Frontend",
-  "version": "3.0.0",
+  "name": "frontcrew",
+  "displayName": "FrontCrew",
+  "version": "4.0.0",
   "description": "A frontend harness for websites. One lead skill builds, redesigns, reviews or fixes a site by running 13 open-source design, copy, build and animation skills on one shared plan, then checks the result in a real browser.",
   "author": { "name": "Ahmad Ali Javed", "url": "https://github.com/Ahmad3752" },
   "homepage": "https://github.com/Ahmad3752/Ahmad-s-frontend",
