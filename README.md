@@ -1,12 +1,12 @@
-# Ahmad's Frontend
+# FrontCrew
 
-A frontend harness for websites. Describe what you want in plain words, and one lead skill runs the important frontend skills as a team, keeps them on one plan, and checks the result in a real browser before you get it. You don't need to know design or code.
+**Your website crew for Claude.** Describe what you want in plain words, and one lead skill runs 13 frontend skills as a team, keeps them on one plan, and checks the result in a real browser before you get it. You don't need to know design or code.
 
 ## Four jobs
 
 | Say something like | What happens |
 |---|---|
-| "Use Ahmad's frontend skill and **make** a website for my bakery." | Asks once, then designs, writes, builds, animates, checks and delivers |
+| "Use FrontCrew to **make** a website for my bakery." | Asks once, then designs, writes, builds, animates, checks and delivers |
 | "**Redesign** my website." | Keeps your facts, pages and links, and gives them a better look |
 | "**Review** my website." | Tells you what matters most, worst first. Changes nothing |
 | "The menu button is broken, **fix** it." | Repairs that one thing and leaves the rest alone |
@@ -19,7 +19,7 @@ You can also choose how much animation you want: **a little**, **medium** or **m
 
 Want a cartoon that sits in the corner and talks when tapped? Ask for a **cat**, a **chai cup**, a **parrot**, a **robot**, or **your own product with a face**. You can also describe your own character. Visitors can hide it.
 
-## What the harness does
+## What FrontCrew does
 
 1. **Picks the skills.** It loads only the ones your site needs, to save your Claude usage, and settles it when two of them disagree.
 2. **Keeps one plan.** The facts you gave, the colours, fonts and decisions live in one notes file, so every skill follows them and a new chat can carry on. The notes stay out of the folder that goes online.
@@ -35,22 +35,22 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise).
    ```
    https://github.com/Ahmad3752/Ahmad-s-frontend
    ```
-3. Add **Ahmad's Frontend** from the list, then start a new chat.
+3. Add **FrontCrew** from the list, then start a new chat.
 
 **In Claude Code**, run these two commands instead:
 
 ```
 /plugin marketplace add Ahmad3752/Ahmad-s-frontend
-/plugin install ahmads-frontend@ahmads-frontend
+/plugin install frontcrew@frontcrew
 ```
 
-**If you added an earlier version**, remove it first, then add this one.
+**If you added an earlier version** (called Ahmad's Frontend), remove it first, then add this one.
 
 ## What's inside
 
 | Job | Skills |
 |---|---|
-| Lead | `ahmads-frontend` |
+| Lead | `frontcrew` |
 | Look | `frontend-design`, `design-taste-frontend`, `ui-ux-pro-max` |
 | Words | `taste-copywriting` |
 | Build and polish | `impeccable` |
@@ -71,8 +71,8 @@ You can also call any of them directly.
 Run the checker yourself, or its tests:
 
 ```
-node skills/ahmads-frontend/scripts/check.mjs path/to/site
-node --test tests/
+node skills/frontcrew/scripts/check.mjs path/to/site
+node --test tests/check.test.mjs
 ```
 
 ## Licence
